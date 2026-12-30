@@ -1,0 +1,4 @@
+BASELINE: mean_s=2.347569 median_s=1.929981
+RATTLECAGE: mean_s=1.300117 median_s=1.271046
+..........                                                               [100%]
+10 passed, 83 deselected in 0.75s

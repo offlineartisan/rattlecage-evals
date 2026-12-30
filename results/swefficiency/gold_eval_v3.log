@@ -1,0 +1,101 @@
+2026-12-26 19:21:30,026 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-26 19:21:30,027 - huggingface_hub.utils._http - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-26 19:21:30,034 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/datasets/swefficiency/swefficiency/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/README.md "HTTP/1.1 200 OK"
+2026-12-26 19:21:30,110 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/swefficiency.py "HTTP/1.1 404 Not Found"
+2026-12-26 19:21:30,331 - httpx - INFO - HTTP Request: HEAD https://s3.amazonaws.com/datasets.huggingface.co/datasets/datasets/swefficiency/swefficiency/swefficiency/swefficiency.py "HTTP/1.1 404 Not Found"
+2026-12-26 19:21:30,411 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/datasets/swefficiency/swefficiency/revision/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27 "HTTP/1.1 200 OK"
+2026-12-26 19:21:30,486 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/.huggingface.yaml "HTTP/1.1 404 Not Found"
+2026-12-26 19:21:30,624 - httpx - INFO - HTTP Request: GET https://datasets-server.huggingface.co/info?dataset=swefficiency/swefficiency "HTTP/1.1 200 OK"
+2026-12-26 19:21:30,716 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/datasets/swefficiency/swefficiency/tree/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/data?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-26 19:21:30,795 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/datasets/swefficiency/swefficiency/tree/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27?recursive=false&expand=false "HTTP/1.1 200 OK"
+2026-12-26 19:21:30,877 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/dataset_infos.json "HTTP/1.1 404 Not Found"
+Found 2 instances matching regex pattern '^(numpy__numpy-18203|scipy__scipy-10064)$'
+Starting evaluation with 1 workers...
+Using gold predictions (no prediction path provided)
+Running on 2 filtered instances
+Run ID: rattlecage_sweff_v3
+Using gold predictions - ignoring predictions_path
+2026-12-26 19:21:50,086 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-12-26 19:21:50,097 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/datasets/swefficiency/swefficiency/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/README.md "HTTP/1.1 200 OK"
+2026-12-26 19:21:50,176 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/swefficiency.py "HTTP/1.1 404 Not Found"
+2026-12-26 19:21:50,410 - httpx - INFO - HTTP Request: HEAD https://s3.amazonaws.com/datasets.huggingface.co/datasets/datasets/swefficiency/swefficiency/swefficiency/swefficiency.py "HTTP/1.1 404 Not Found"
+2026-12-26 19:21:50,494 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/.huggingface.yaml "HTTP/1.1 404 Not Found"
+2026-12-26 19:21:50,592 - httpx - INFO - HTTP Request: GET https://datasets-server.huggingface.co/info?dataset=swefficiency/swefficiency "HTTP/1.1 200 OK"
+2026-12-26 19:21:50,672 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/dataset_infos.json "HTTP/1.1 404 Not Found"
+2026-12-26 19:22:10,422 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-12-26 19:22:10,430 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/datasets/swefficiency/swefficiency/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/README.md "HTTP/1.1 200 OK"
+2026-12-26 19:22:10,510 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/swefficiency.py "HTTP/1.1 404 Not Found"
+2026-12-26 19:22:10,759 - httpx - INFO - HTTP Request: HEAD https://s3.amazonaws.com/datasets.huggingface.co/datasets/datasets/swefficiency/swefficiency/swefficiency/swefficiency.py "HTTP/1.1 404 Not Found"
+2026-12-26 19:22:10,836 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/.huggingface.yaml "HTTP/1.1 404 Not Found"
+2026-12-26 19:22:10,930 - httpx - INFO - HTTP Request: GET https://datasets-server.huggingface.co/info?dataset=swefficiency/swefficiency "HTTP/1.1 200 OK"
+2026-12-26 19:22:11,007 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/dataset_infos.json "HTTP/1.1 404 Not Found"
+Original dataset size: 2
+Filtered dataset size: 2
+Filtered dataset to 2 instances with predictions.
+Running 2 unevaluated instances...
+Running 2 instances...
+  0%|          | 0/2 [00:00<?, ?it/s]Error in evaluating model for scipy__scipy-10064: 500 Server Error for http+docker://localhost/v1.44/containers/c95f9a9a40dd9064b614d9ee5487db03f4cb59466d37dc427c4b203118cd4475/start: Internal Server Error ("crun: controller `cpuset` is not available under /sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/user.slice/libpod-c95f9a9a40dd9064b614d9ee5487db03f4cb59466d37dc427c4b203118cd4475.scope/container/cgroup.controllers: OCI runtime error")
+Traceback (most recent call last):
+  File "/home/offlineartisan/code/rattlecage-evals/1-direct-perf/swefficiency/.venv/lib/python3.12/site-packages/docker/api/client.py", line 275, in _raise_for_status
+    response.raise_for_status()
+  File "/home/offlineartisan/code/rattlecage-evals/1-direct-perf/swefficiency/.venv/lib/python3.12/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: http+docker://localhost/v1.44/containers/c95f9a9a40dd9064b614d9ee5487db03f4cb59466d37dc427c4b203118cd4475/start
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/offlineartisan/code/rattlecage-evals/1-direct-perf/swefficiency/swefficiency/harness/run_validation.py", line 329, in run_instance
+    container.start()
+  File "/home/offlineartisan/code/rattlecage-evals/1-direct-perf/swefficiency/.venv/lib/python3.12/site-packages/docker/models/containers.py", line 420, in start
+    return self.client.api.start(self.id, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/offlineartisan/code/rattlecage-evals/1-direct-perf/swefficiency/.venv/lib/python3.12/site-packages/docker/utils/decorators.py", line 19, in wrapped
+    return f(self, resource_id, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/offlineartisan/code/rattlecage-evals/1-direct-perf/swefficiency/.venv/lib/python3.12/site-packages/docker/api/container.py", line 1136, in start
+    self._raise_for_status(res)
+  File "/home/offlineartisan/code/rattlecage-evals/1-direct-perf/swefficiency/.venv/lib/python3.12/site-packages/docker/api/client.py", line 277, in _raise_for_status
+    raise create_api_error_from_http_exception(e) from e
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/offlineartisan/code/rattlecage-evals/1-direct-perf/swefficiency/.venv/lib/python3.12/site-packages/docker/errors.py", line 39, in create_api_error_from_http_exception
+    raise cls(e, response=response, explanation=explanation) from e
+docker.errors.APIError: 500 Server Error for http+docker://localhost/v1.44/containers/c95f9a9a40dd9064b614d9ee5487db03f4cb59466d37dc427c4b203118cd4475/start: Internal Server Error ("crun: controller `cpuset` is not available under /sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/user.slice/libpod-c95f9a9a40dd9064b614d9ee5487db03f4cb59466d37dc427c4b203118cd4475.scope/container/cgroup.controllers: OCI runtime error")
+
+Check (logs/run_evaluation/rattlecage_sweff_v3/gold/scipy__scipy-10064/run_instance.log) for more information.
+ 50%|█████     | 1/2 [00:26<00:26, 26.18s/it]Error in evaluating model for numpy__numpy-18203: 500 Server Error for http+docker://localhost/v1.44/containers/b0bb5c51a7550bd46500599a364710488822a135061899efad897088406c33e3/start: Internal Server Error ("crun: controller `cpuset` is not available under /sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/user.slice/libpod-b0bb5c51a7550bd46500599a364710488822a135061899efad897088406c33e3.scope/container/cgroup.controllers: OCI runtime error")
+Traceback (most recent call last):
+  File "/home/offlineartisan/code/rattlecage-evals/1-direct-perf/swefficiency/.venv/lib/python3.12/site-packages/docker/api/client.py", line 275, in _raise_for_status
+    response.raise_for_status()
+  File "/home/offlineartisan/code/rattlecage-evals/1-direct-perf/swefficiency/.venv/lib/python3.12/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: http+docker://localhost/v1.44/containers/b0bb5c51a7550bd46500599a364710488822a135061899efad897088406c33e3/start
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/offlineartisan/code/rattlecage-evals/1-direct-perf/swefficiency/swefficiency/harness/run_validation.py", line 329, in run_instance
+    container.start()
+  File "/home/offlineartisan/code/rattlecage-evals/1-direct-perf/swefficiency/.venv/lib/python3.12/site-packages/docker/models/containers.py", line 420, in start
+    return self.client.api.start(self.id, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/offlineartisan/code/rattlecage-evals/1-direct-perf/swefficiency/.venv/lib/python3.12/site-packages/docker/utils/decorators.py", line 19, in wrapped
+    return f(self, resource_id, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/offlineartisan/code/rattlecage-evals/1-direct-perf/swefficiency/.venv/lib/python3.12/site-packages/docker/api/container.py", line 1136, in start
+    self._raise_for_status(res)
+  File "/home/offlineartisan/code/rattlecage-evals/1-direct-perf/swefficiency/.venv/lib/python3.12/site-packages/docker/api/client.py", line 277, in _raise_for_status
+    raise create_api_error_from_http_exception(e) from e
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/offlineartisan/code/rattlecage-evals/1-direct-perf/swefficiency/.venv/lib/python3.12/site-packages/docker/errors.py", line 39, in create_api_error_from_http_exception
+    raise cls(e, response=response, explanation=explanation) from e
+docker.errors.APIError: 500 Server Error for http+docker://localhost/v1.44/containers/b0bb5c51a7550bd46500599a364710488822a135061899efad897088406c33e3/start: Internal Server Error ("crun: controller `cpuset` is not available under /sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/user.slice/libpod-b0bb5c51a7550bd46500599a364710488822a135061899efad897088406c33e3.scope/container/cgroup.controllers: OCI runtime error")
+
+Check (logs/run_evaluation/rattlecage_sweff_v3/gold/numpy__numpy-18203/run_instance.log) for more information.
+100%|██████████| 2/2 [00:56<00:00, 28.47s/it]100%|██████████| 2/2 [00:56<00:00, 28.47s/it]
+All instances run.
+Results saved to logs/run_evaluation/rattlecage_sweff_v3/gold/validation_report_rattlecage_sweff_v3.json
+Cleaning cached images...
+Removed 0 images.
+Evaluation completed successfully!

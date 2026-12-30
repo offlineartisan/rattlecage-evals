@@ -1,0 +1,56 @@
+Found 1 predictions, using first k=1:
+
+Running evaluation for: /home/offlineartisan/code/rattlecage-evals/results/gso/rattlecage_2tasks.jsonl
+Grading instances [type: lr]:   0%|          | 0/2 [00:00<?, ?it/s]Grading instances [type: lr]:  50%|█████     | 1/2 [00:00<00:00, 16644.06it/s, exc=0, p_exp=0, succ=1, timeouts=0]Grading instances [type: lr]: 100%|██████████| 2/2 [04:42<00:00, 141.30s/it, exc=0, p_exp=0, succ=1, timeouts=0]  Grading instances [type: lr]: 100%|██████████| 2/2 [04:42<00:00, 141.30s/it, exc=0, p_exp=0, succ=2, timeouts=0]Grading instances [type: lr]: 100%|██████████| 2/2 [04:42<00:00, 141.35s/it, exc=0, p_exp=0, succ=2, timeouts=0]
+Loaded 102 instances from gso-bench/gso/test.
+Found 0 instances with empty patches.
+Running 2 unevaluated instances...
+Found 2 existing instance images.
+Failed to remove container friendly_hawking: 404 Client Error for http+docker://localhost/v1.44/containers/15bc11f809e26c1c5595b414f96756f38fef12009ca8da3005ec13e2e7b2eab0?v=False&link=False&force=True: Not Found ("no container with ID or name "15bc11f809e26c1c5595b414f96756f38fef12009ca8da3005ec13e2e7b2eab0" found: no such container")
+All instances ran successfully.
+
+=== Evaluation Summary ===
+Total instances: 102
+Instances submitted: 2
+Instances completed: 2
+Incomplete incomplete: 100
+----------
+Instances that passed: 1
+Instances with failed tests: 1
+Instances with failed patch: 0
+Instances with empty patches: 0
+Instances with errors: 0
+----------
+Instances that improved over base: 1
+Instances that improved over commit: 0
+Instances that improved over main: 0
+----------
+opt(base): 1 (0.98%) 
+opt(commit): 0 (0.00%)
+opt(main): 0 (0.00%) 
+
+Run Report: logs/run_evaluation/rattlecage_gso_v2/Rattlecage/Rattlecage.rattlecage_gso_v2.report.json
+
+
+Merging reports...
+
+=== Evaluation Summary ===
+Total instances: 102
+Instances submitted: 2
+Instances completed: 2
+Incomplete incomplete: 100
+----------
+Instances that passed: 1
+Instances with failed tests: 1
+Instances with failed patch: 0
+Instances with empty patches: 0
+Instances with base errors: 0
+Instances with errors: 0
+----------
+Instances that improved over base: 1
+Instances that improved over commit: 0
+==========
+score [opt@1]: 0.0%
+==========
+
+Results saved to reports/Rattlecage.opt@1.rattlecage_gso_v2.report.json

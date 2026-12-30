@@ -1,0 +1,85 @@
+=== conditional_store_1 (lab) ===
+Benchmarking lab
+Benchmarking lab: Warming up for 500.00 ms
+Benchmarking lab: Collecting 20 samples in estimated 1.0002 s (97k iterations)
+Benchmarking lab: Analyzing
+lab                     time:   [10.247 µs 10.452 µs 10.781 µs]
+Found 1 outliers among 20 measurements (5.00%)
+=== lookup_tables_1 (lab) ===
+Benchmarking lab
+Benchmarking lab: Warming up for 500.00 ms
+Benchmarking lab: Collecting 20 samples in estimated 1.0401 s (2940 iterations)
+Benchmarking lab: Analyzing
+lab                     time:   [354.19 µs 355.07 µs 356.04 µs]
+Found 3 outliers among 20 measurements (15.00%)
+=== compiler_intrinsics_1 (bench_compiler_intrinsics_1) ===
+Benchmarking lab
+Benchmarking lab: Warming up for 500.00 ms
+Benchmarking lab: Collecting 20 samples in estimated 1.0001 s (248k iterations)
+Benchmarking lab: Analyzing
+lab                     time:   [3.9611 µs 3.9720 µs 3.9861 µs]
+=== compiler_intrinsics_2 (bench_compiler_intrinsics_2) ===
+Benchmarking lab
+Benchmarking lab: Warming up for 500.00 ms
+Benchmarking lab: Collecting 20 samples in estimated 1.0008 s (62k iterations)
+Benchmarking lab: Analyzing
+lab                     time:   [16.286 µs 16.324 µs 16.359 µs]
+=== dep_chains_1 (bench_dep_chains_1) ===
+Benchmarking lab
+Benchmarking lab: Warming up for 500.00 ms
+Benchmarking lab: Collecting 20 samples in estimated 1.3548 s (60 iterations)
+Benchmarking lab: Analyzing
+lab                     time:   [22.406 ms 22.433 ms 22.462 ms]
+Found 1 outliers among 20 measurements (5.00%)
+=== function_inlining_1 (bench_function_inlining_1) ===
+Benchmarking lab
+Benchmarking lab: Warming up for 500.00 ms
+Benchmarking lab: Collecting 20 samples in estimated 1.0123 s (5460 iterations)
+Benchmarking lab: Analyzing
+lab                     time:   [144.96 µs 164.19 µs 185.58 µs]
+Found 4 outliers among 20 measurements (20.00%)
+=== vectorization_1 (bench_vectorization_1) ===
+Benchmarking lab
+Benchmarking lab: Warming up for 500.00 ms
+Benchmarking lab: Collecting 20 samples in estimated 1.0015 s (27k iterations)
+Benchmarking lab: Analyzing
+lab                     time:   [36.949 µs 36.974 µs 37.003 µs]
+=== vectorization_2 (bench_vectorization_2) ===
+Benchmarking lab
+Benchmarking lab: Warming up for 500.00 ms
+Benchmarking lab: Collecting 20 samples in estimated 1.0002 s (273k iterations)
+Benchmarking lab: Analyzing
+lab                     time:   [2.3073 µs 2.3226 µs 2.3336 µs]
+Found 2 outliers among 20 measurements (10.00%)
+=== data_packing (bench_data_packing) ===
+Benchmarking lab
+Benchmarking lab: Warming up for 500.00 ms
+Benchmarking lab: Collecting 20 samples in estimated 1.0157 s (8820 iterations)
+Benchmarking lab: Analyzing
+lab                     time:   [111.81 µs 113.05 µs 114.10 µs]
+Found 1 outliers among 20 measurements (5.00%)
+=== false_sharing_1 (bench_false_sharing_1) ===
+Benchmarking lab
+Benchmarking lab: Warming up for 500.00 ms
+Benchmarking lab: Collecting 20 samples in estimated 1.5285 s (420 iterations)
+Benchmarking lab: Analyzing
+lab                     time:   [3.6489 ms 3.8565 ms 4.2017 ms]
+=== loop_interchange_1 (bench_loop_interchange_1) ===
+Benchmarking lab
+Benchmarking lab: Warming up for 500.00 ms
+Benchmarking lab: Collecting 20 samples in estimated 1.1066 s (20 iterations)
+Benchmarking lab: Analyzing
+lab                     time:   [50.657 ms 51.234 ms 51.790 ms]
+=== loop_tiling_1 (bench_loop_tiling_1) ===
+Benchmarking loop_tiling/solution
+Benchmarking loop_tiling/solution: Warming up for 500.00 ms
+Benchmarking loop_tiling/solution: Collecting 20 samples in estimated 1.6806 s (420 iterations)
+Benchmarking loop_tiling/solution: Analyzing
+loop_tiling/solution    time:   [3.1308 ms 3.3796 ms 3.8542 ms]
+=== swmem_prefetch_1 (bench_swmem_prefetch_1) ===
+Benchmarking lab
+Benchmarking lab: Warming up for 500.00 ms
+Benchmarking lab: Collecting 20 samples in estimated 1.0629 s (60 iterations)
+Benchmarking lab: Analyzing
+lab                     time:   [16.973 ms 16.992 ms 17.007 ms]
+Found 1 outliers among 20 measurements (5.00%)

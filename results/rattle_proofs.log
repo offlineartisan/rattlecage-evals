@@ -1,0 +1,19 @@
+INFO: Invocation ID: 86fcd488-2cab-4684-97c8-0cfc84eb543d
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //eval_kernels:eval_kernels_test (0 packages loaded, 0 targets configured)
+Analyzing: target //eval_kernels:eval_kernels_test (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //eval_kernels:eval_kernels_test (0 packages loaded, 0 targets configured).
+[17 / 22] [Prepa] Checking the verdict of //eval_kernels:eval_kernels_test_harness ... (2 actions, 0 running)
+[19 / 22] Checking the verdict of //eval_kernels:eval_kernels_test_harness; 1s disk-cache, linux-sandbox
+INFO: Found 1 test target...
+Target //eval_kernels:eval_kernels_test up-to-date:
+  bazel-bin/eval_kernels/eval_kernels_test.sh
+INFO: Elapsed time: 3.902s, Critical Path: 3.77s
+INFO: 13 processes: 6 action cache hit, 2 internal, 12 linux-sandbox.
+INFO: Build completed successfully, 13 total actions
+//eval_kernels:eval_kernels_test                                         PASSED in 0.0s
+
+Executed 1 out of 1 test: 1 test passes.

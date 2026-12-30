@@ -1,0 +1,72 @@
+=== core_bound/vectorization_1 ===
+Run on (24 X 4940.44 MHz CPU s)
+CPU Caches:
+  L1 Instruction 32 KiB (x12)
+Benchmark                        Time             CPU   Iterations
+bench_compute_alignment      34320 ns        34199 ns        19581
+=== core_bound/vectorization_2 ===
+Run on (24 X 4935.99 MHz CPU s)
+CPU Caches:
+  L1 Instruction 32 KiB (x12)
+Benchmark           Time             CPU   Iterations
+bench1           1.06 us         1.06 us       657861
+=== core_bound/compiler_intrinsics_1 ===
+Run on (24 X 4985.17 MHz CPU s)
+CPU Caches:
+  L1 Instruction 32 KiB (x12)
+Benchmark                  Time             CPU   Iterations
+bench_partial_sum       3.25 us         3.24 us       212368
+=== core_bound/compiler_intrinsics_2 ===
+Run on (24 X 4940.28 MHz CPU s)
+CPU Caches:
+  L1 Instruction 32 KiB (x12)
+Benchmark           Time             CPU   Iterations
+bench1           8.08 us         8.05 us        85011
+=== core_bound/compiler_intrinsics_3 ===
+Run on (24 X 5009.26 MHz CPU s)
+CPU Caches:
+  L1 Instruction 32 KiB (x12)
+Benchmark           Time             CPU   Iterations
+bench1           2.58 us         2.57 us       265495
+=== core_bound/compiler_intrinsics_4 ===
+CPU Caches:
+  L1 Instruction 32 KiB (x12)
+Saving image to /home/offlineartisan/code/rattlecage-evals/2-micro-simd/perf-ninja/labs/core_bound/compiler_intrinsics_4/data/benchmark_output.ppm
+Benchmark           Time             CPU   Iterations
+bench1            282 ms          281 ms            3
+=== core_bound/function_inlining_1 ===
+Run on (24 X 4806.08 MHz CPU s)
+CPU Caches:
+  L1 Instruction 32 KiB (x12)
+Benchmark           Time             CPU   Iterations
+bench1            282 us          281 us         2428
+=== bad_speculation/branches_to_cmov_1 ===
+Run on (24 X 4936.02 MHz CPU s)
+CPU Caches:
+  L1 Instruction 32 KiB (x12)
+Benchmark           Time             CPU   Iterations
+bench1           11.6 ms         11.5 ms           60
+=== bad_speculation/conditional_store_1 ===
+Run on (24 X 4914.84 MHz CPU s)
+CPU Caches:
+  L1 Instruction 32 KiB (x12)
+Benchmark                        Time             CPU   Iterations
+bench1/iterations:10000       11.3 us         11.2 us        10000
+=== bad_speculation/lookup_tables_1 ===
+Run on (24 X 4992.96 MHz CPU s)
+CPU Caches:
+  L1 Instruction 32 KiB (x12)
+Benchmark           Time             CPU   Iterations
+bench1           1947 us         1938 us          361
+=== memory_bound/loop_interchange_1 ===
+Run on (24 X 4938.04 MHz CPU s)
+CPU Caches:
+  L1 Instruction 32 KiB (x12)
+Benchmark           Time             CPU   Iterations
+bench1       51448562 ns     51212824 ns           12
+=== memory_bound/false_sharing_1 ===
+Run on (24 X 4385.49 MHz CPU s)
+CPU Caches:
+  L1 Instruction 32 KiB (x12)
+Benchmark                 Time             CPU   Iterations
+bench1/real_time       9.15 ms         8.37 ms          100

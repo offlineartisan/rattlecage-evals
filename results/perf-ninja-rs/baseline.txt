@@ -1,0 +1,120 @@
+=== conditional_store_1 (lab) ===
+Benchmarking lab
+Benchmarking lab: Warming up for 500.00 ms
+Benchmarking lab: Collecting 20 samples in estimated 1.0015 s (31k iterations)
+Benchmarking lab: Analyzing
+lab                     time:   [32.186 µs 32.649 µs 33.096 µs]
+Found 4 outliers among 20 measurements (20.00%)
+=== lookup_tables_1 (lab) ===
+Benchmarking lab
+Benchmarking lab: Warming up for 500.00 ms
+Benchmarking lab: Collecting 20 samples in estimated 1.9008 s (420 iterations)
+Benchmarking lab: Analyzing
+lab                     time:   [4.5197 ms 4.5399 ms 4.5676 ms]
+Found 1 outliers among 20 measurements (5.00%)
+=== virtual_call_mispredict (lab) ===
+Benchmarking lab
+Benchmarking lab: Warming up for 500.00 ms
+Benchmarking lab: Collecting 20 samples in estimated 1.0499 s (3780 iterations)
+Benchmarking lab: Analyzing
+lab                     time:   [277.45 µs 279.27 µs 281.76 µs]
+Found 1 outliers among 20 measurements (5.00%)
+=== compiler_intrinsics_1 (bench_compiler_intrinsics_1) ===
+Benchmarking lab
+Benchmarking lab: Warming up for 500.00 ms
+Benchmarking lab: Collecting 20 samples in estimated 1.0006 s (47k iterations)
+Benchmarking lab: Analyzing
+lab                     time:   [21.283 µs 22.057 µs 22.879 µs]
+Found 2 outliers among 20 measurements (10.00%)
+=== compiler_intrinsics_2 (bench_compiler_intrinsics_2) ===
+Benchmarking lab
+Benchmarking lab: Warming up for 500.00 ms
+Benchmarking lab: Collecting 20 samples in estimated 1.0228 s (3780 iterations)
+Benchmarking lab: Analyzing
+lab                     time:   [271.12 µs 271.66 µs 272.20 µs]
+Found 1 outliers among 20 measurements (5.00%)
+=== dep_chains_1 (bench_dep_chains_1) ===
+Benchmarking lab
+Benchmarking lab: Warming up for 500.00 ms
+Benchmarking lab: Collecting 20 samples in estimated 1.4595 s (40 iterations)
+Benchmarking lab: Analyzing
+lab                     time:   [36.444 ms 36.522 ms 36.605 ms]
+=== function_inlining_1 (bench_function_inlining_1) ===
+Benchmarking lab
+Benchmarking lab: Warming up for 500.00 ms
+Benchmarking lab: Collecting 20 samples in estimated 1.0453 s (1680 iterations)
+Benchmarking lab: Analyzing
+lab                     time:   [573.27 µs 578.40 µs 588.63 µs]
+=== vectorization_1 (bench_vectorization_1) ===
+Benchmarking lab
+Benchmarking lab: Warming up for 500.00 ms
+Benchmarking lab: Collecting 20 samples in estimated 1.1284 s (420 iterations)
+Benchmarking lab: Analyzing
+lab                     time:   [2.7098 ms 2.7164 ms 2.7245 ms]
+Found 3 outliers among 20 measurements (15.00%)
+=== vectorization_2 (bench_vectorization_2) ===
+Benchmarking lab
+Benchmarking lab: Warming up for 500.00 ms
+Benchmarking lab: Collecting 20 samples in estimated 1.0025 s (38k iterations)
+Benchmarking lab: Analyzing
+lab                     time:   [26.688 µs 26.898 µs 27.034 µs]
+=== data_packing (bench_data_packing) ===
+Benchmarking lab
+Benchmarking lab: Warming up for 500.00 ms
+Benchmarking lab: Collecting 20 samples in estimated 1.0107 s (7350 iterations)
+Benchmarking lab: Analyzing
+lab                     time:   [136.96 µs 140.72 µs 146.33 µs]
+Found 2 outliers among 20 measurements (10.00%)
+=== false_sharing_1 (bench_false_sharing_1) ===
+Benchmarking lab
+Benchmarking lab: Warming up for 500.00 ms
+Benchmarking lab: Collecting 20 samples in estimated 2.9889 s (20 iterations)
+Benchmarking lab: Analyzing
+lab                     time:   [136.41 ms 142.08 ms 147.88 ms]
+=== huge_pages_1 (bench_huge_pages_1) ===
+Benchmarking huge_pages_1/Apply matrix-free operator
+Benchmarking huge_pages_1/Apply matrix-free operator: Warming up for 500.00 ms
+Benchmarking huge_pages_1/Apply matrix-free operator: Collecting 10 samples in estimated 28.419 s (10 iterations)
+Benchmarking huge_pages_1/Apply matrix-free operator: Analyzing
+                        time:   [2.7117 s 2.7643 s 2.8303 s]
+                        thrpt:  [517.11 MiB/s 529.45 MiB/s 539.73 MiB/s]
+Found 2 outliers among 10 measurements (20.00%)
+=== loop_interchange_1 (bench_loop_interchange_1) ===
+Benchmarking lab
+Benchmarking lab: Warming up for 500.00 ms
+Benchmarking lab: Collecting 20 samples in estimated 13.223 s (20 iterations)
+Benchmarking lab: Analyzing
+lab                     time:   [651.86 ms 653.45 ms 655.29 ms]
+Found 1 outliers among 20 measurements (5.00%)
+=== loop_interchange_2 (bench_loop_interchange_2) ===
+Benchmarking lab
+Benchmarking lab: Warming up for 500.00 ms
+Benchmarking lab: Collecting 20 samples in estimated 1.7617 s (20 iterations)
+Benchmarking lab: Analyzing
+lab                     time:   [82.426 ms 83.391 ms 84.487 ms]
+=== loop_tiling_1 (bench_loop_tiling_1) ===
+Benchmarking loop_tiling/solution
+Benchmarking loop_tiling/solution: Warming up for 500.00 ms
+Benchmarking loop_tiling/solution: Collecting 20 samples in estimated 1.2073 s (210 iterations)
+Benchmarking loop_tiling/solution: Analyzing
+loop_tiling/solution    time:   [3.4469 ms 3.4758 ms 3.5165 ms]
+=== swmem_prefetch_1 (bench_swmem_prefetch_1) ===
+Benchmarking lab
+Benchmarking lab: Warming up for 500.00 ms
+Benchmarking lab: Collecting 20 samples in estimated 1.2574 s (40 iterations)
+Benchmarking lab: Analyzing
+lab                     time:   [26.818 ms 28.612 ms 30.971 ms]
+Found 3 outliers among 20 measurements (15.00%)
+=== io_opt1 (bench_io_opt1) ===
+Benchmarking io_opt1/Small file
+Benchmarking io_opt1/Small file: Warming up for 500.00 ms
+Benchmarking io_opt1/Small file: Collecting 20 samples in estimated 1.3176 s (840 iterations)
+Benchmarking io_opt1/Small file: Analyzing
+io_opt1/Small file      time:   [1.5579 ms 1.5712 ms 1.5959 ms]
+Found 2 outliers among 20 measurements (10.00%)
+=== warmup (bench_warmup) ===
+Benchmarking solution 1000
+Benchmarking solution 1000: Warming up for 500.00 ms
+Benchmarking solution 1000: Collecting 20 samples in estimated 1.0000 s (5.0B iterations)
+Benchmarking solution 1000: Analyzing
+solution 1000           time:   [208.92 ps 211.52 ps 213.17 ps]

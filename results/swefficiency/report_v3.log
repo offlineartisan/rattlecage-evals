@@ -1,0 +1,4 @@
+usage: swefficiency report [-h] --gold_run GOLD_RUN --pred_run PRED_RUN
+                           [--report_output REPORT_OUTPUT]
+                           [--num_workers NUM_WORKERS]
+swefficiency report: error: the following arguments are required: --gold_run, --pred_run

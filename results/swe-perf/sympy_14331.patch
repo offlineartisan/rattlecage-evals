@@ -1,0 +1,73 @@
+diff --git i/sympy/matrices/matrices.py w/sympy/matrices/matrices.py
+index 7b50fd7..0694566 100644
+--- i/sympy/matrices/matrices.py
++++ w/sympy/matrices/matrices.py
+@@ -2488,6 +2488,36 @@ def exp(self):
+         if not self.is_square:
+             raise NonSquareMatrixError(
+                 "Exponentiation is valid only for square matrices")
++        nr = self.rows
++        if nr == 0:
++            return type(self)(self)
++        if nr == 1:
++            return type(self)([[exp(self[0, 0])]])
++        if self.is_diagonal():
++            from sympy.matrices import diag
++            return type(self)(diag(*[exp(self[i, i]) for i in range(nr)]))
++        if nr == 2:
++            from sympy import Rational, sqrt
++            a, b, c, d = self[0, 0], self[0, 1], self[1, 0], self[1, 1]
++            t = (a + d) * Rational(1, 2)
++            half_diff = (a - d) * Rational(1, 2)
++            disc = half_diff * half_diff + b * c
++            if disc == 0:
++                et = exp(t)
++                return type(self)([
++                    [et * (1 + half_diff), et * b],
++                    [et * c, et * (1 - half_diff)],
++                ])
++            if disc.is_number:
++                delta = sqrt(disc)
++                e_plus = exp(t + delta)
++                e_minus = exp(t - delta)
++                c0 = (e_plus + e_minus) * Rational(1, 2)
++                c1 = (e_plus - e_minus) / (2 * delta)
++                return type(self)([
++                    [c0 + c1 * half_diff, c1 * b],
++                    [c1 * c, c0 - c1 * half_diff],
++                ])
+         try:
+             P, J = self.jordan_form()
+             cells = J.get_diag_blocks()
+@@ -2502,23 +2532,18 @@ def _jblock_exponential(b):
+             if nr == 1:
+                 res = exp(l)
+             else:
+-                from sympy import eye
+-                # extract the diagonal part
+-                d = b[0, 0] * eye(nr)
+-                # and the nilpotent part
+-                n = b - d
+-                # compute its exponential
+-                nex = eye(nr)
+-                for i in range(1, nr):
+-                    nex = nex + n ** i / factorial(i)
+-                # combine the two parts
+-                res = exp(b[0, 0]) * nex
+-            return (res)
++                from sympy import zeros
++                el = exp(l)
++                res = zeros(nr)
++                inv_facts = [el / factorial(k) for k in range(nr)]
++                for r in range(nr):
++                    for c_idx in range(r, nr):
++                        res[r, c_idx] = inv_facts[c_idx - r]
++            return res
+ 
+         blocks = list(map(_jblock_exponential, cells))
+         from sympy.matrices import diag
+         eJ = diag(*blocks)
+-        # n = self.rows
+         ret = P * eJ * P.inv()
+         return type(self)(ret)
+ 

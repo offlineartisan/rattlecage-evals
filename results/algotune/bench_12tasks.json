@@ -1,0 +1,101 @@
+{
+  "gmean_speedup": 2.1288981897659074,
+  "tasks": [
+    {
+      "task": "convolve_1d",
+      "n": 200,
+      "ref_ms": 0.1353819970972836,
+      "rattlecage_ms": 0.11055867071263492,
+      "speedup": 1.2245262739199325,
+      "valid": true
+    },
+    {
+      "task": "correlate_1d",
+      "n": 40,
+      "ref_ms": 5.380974005674943,
+      "rattlecage_ms": 2.6021086669061333,
+      "speedup": 2.0679282437780886,
+      "valid": true
+    },
+    {
+      "task": "fft_convolution",
+      "n": 50000,
+      "ref_ms": 8.063457663714265,
+      "rattlecage_ms": 6.74633466405794,
+      "speedup": 1.1952353485624552,
+      "valid": true
+    },
+    {
+      "task": "fft_cmplx_scipy_fftpack",
+      "n": 512,
+      "ref_ms": 2.100816995759184,
+      "rattlecage_ms": 2.097888005664572,
+      "speedup": 1.0013961613235327,
+      "valid": true
+    },
+    {
+      "task": "fft_real_scipy_fftpack",
+      "n": 512,
+      "ref_ms": 1.449813338695094,
+      "rattlecage_ms": 0.8111993374768645,
+      "speedup": 1.7872466996885865,
+      "valid": true
+    },
+    {
+      "task": "dct_type_I_scipy_fftpack",
+      "n": 512,
+      "ref_ms": 1.8298796688516934,
+      "rattlecage_ms": 1.943036331795156,
+      "speedup": 0.9417629711334744,
+      "valid": true
+    },
+    {
+      "task": "dst_type_II_scipy_fftpack",
+      "n": 512,
+      "ref_ms": 1.9913173261253785,
+      "rattlecage_ms": 2.068669671037545,
+      "speedup": 0.962607686478349,
+      "valid": true
+    },
+    {
+      "task": "cumulative_simpson_1d",
+      "n": 500000,
+      "ref_ms": 4.570252329964812,
+      "rattlecage_ms": 0.15448132762685418,
+      "speedup": 29.584496716678558,
+      "valid": true
+    },
+    {
+      "task": "cholesky_factorization",
+      "n": 512,
+      "ref_ms": 3.908040661675235,
+      "rattlecage_ms": 2.846980331620822,
+      "speedup": 1.3726967546173168,
+      "valid": true
+    },
+    {
+      "task": "firls",
+      "n": 300,
+      "ref_ms": 5.268512002658099,
+      "rattlecage_ms": 3.5636079943894097,
+      "speedup": 1.4784207496876514,
+      "valid": true
+    },
+    {
+      "task": "base64_encoding",
+      "n": 2000,
+      "ref_ms": 4.413630667841062,
+      "rattlecage_ms": 0.14691666971581677,
+      "speedup": 30.04172825574128,
+      "valid": true
+    },
+    {
+      "task": "aes_gcm_encryption",
+      "n": 2000,
+      "ref_ms": 0.20241799453894296,
+      "rattlecage_ms": 0.20686667024468383,
+      "speedup": 0.9784949615108179,
+      "valid": true
+    }
+  ]
+}

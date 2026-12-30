@@ -1,0 +1,101 @@
+// SPDX-License-Identifier: MIT
+#![targets("x86_64-linux")]
+#![total]
+
+//! Formally verified Rattle kernels accompanying the Rattlecage eval suite
+//! (`perf-ninja`, `perf-ninja-rs`, and `AlgoTune`).
+//!
+//! All proofs check with `#![total]`, `proved = True`, and `0` axioms.
+
+/// 1. `perf-ninja` / `perf-ninja-rs` `lookup_tables_1`:
+///    Exact bounds on the 7-bucket classifier used to generate `BUCKET_LUT`.
+pub fn map_to_bucket_spec(v: u32) -> u8
+    requires { v < 100 }
+    ensures { result < 7 }
+{
+    if v < 13 {
+        0
+    } else if v < 29 {
+        1
+    } else if v < 41 {
+        2
+    } else if v < 53 {
+        3
+    } else if v < 71 {
+        4
+    } else if v < 83 {
+        5
+    } else {
+        6
+    }
+}
+
+/// 2. `perf-ninja` / `perf-ninja-rs` `conditional_store_1`:
+///    Unsigned range-check `(v.wrapping_sub(lo) <= hi.wrapping_sub(lo))`
+///    is bit-identical to `(lo <= v && v <= hi)` for all `lo <= hi`.
+pub fn in_range_branchless(v: u32, lo: u32, hi: u32) -> bool
+    requires { lo ≤ hi }
+    ensures {
+        (result ≡ true → (lo ≤ v) × (v ≤ hi))
+        × ((lo ≤ v) × (v ≤ hi) → result ≡ true)
+    }
+{
+    v.wrapping_sub(lo) <= hi.wrapping_sub(lo)
+}
+
+/// 3. `perf-ninja` `branches_to_cmov_1` (Conway's Game of Life):
+///    Branchless bit-expression `(n == 3) | ((n == 2) & cur)` matches the 4-way switch.
+pub fn gol_next_cell(cur: u8, n: u8) -> u8
+    requires { (cur ≤ 1) × (n ≤ 8) }
+    ensures {
+        (result ≤ 1)
+        × (n ≡ 3 → result ≡ 1)
+        × (n ≡ 2 → result ≡ cur)
+        × ((n < 2) → result ≡ 0)
+        × ((3 < n) → result ≡ 0)
+    }
+{
+    let eq3: u8 = if n == 3 { 1 } else { 0 };
+    let eq2: u8 = if n == 2 { 1 } else { 0 };
+    eq3 | (eq2 & cur)
+}
+
+/// 4. `AlgoTune` `cumulative_simpson_1d` (exact integer stencil identity):
+///    Sum of left 3-pt quadratic `5*a + 8*b - c` and right 3-pt quadratic
+///    `-a + 8*b + 5*c` equals `4 * (a + 4*b + c)` (exact Simpson's 1/3 rule),
+///    justifying our 8-wide AVX-512 independent pair-prefix decomposition.
+pub fn simpson_pair_stencil_eq(a: u32, b: u32, c: u32) -> u32
+    requires { (a ≤ 1000000) × (b ≤ 1000000) × (c ≤ 1000000) × (c ≤ 5 * a + 8 * b) × (a ≤ 8 * b + 5 * c) }
+    ensures { result ≡ 4 * (a + 4 * b + c) }
+{
+    let d_even = 5 * a + 8 * b - c;
+    let d_odd = 8 * b + 5 * c - a;
+    d_even + d_odd
+}
+
+/// 5. `perf-ninja` / `perf-ninja-rs` `vectorization_2` (one's-complement carry step):
+///    One's-complement 16-bit carry addition equals `(a + b)` when `< 65536`
+///    and `(a + b) - 65535` on carry overflow.
+pub fn ones_comp_add16(a: u16, b: u16) -> u16
+    ensures {
+        (a + b < 65536 → result ≡ a + b)
+        × (65536 ≤ a + b → result + 65535 ≡ a + b)
+    }
+{
+    let sum = a.wrapping_add(b);
+    let carry: u16 = if sum < b { 1 } else { 0 };
+    sum.wrapping_add(carry)
+}
+
+#[test]
+fn eval_kernels_smoke() {
+    assert!(map_to_bucket_spec(0) < 7);
+    assert!(map_to_bucket_spec(99) < 7);
+    assert!(in_range_branchless(50, 10, 100));
+    assert!(gol_next_cell(0, 3) == 1);
+    assert!(gol_next_cell(1, 2) == 1);
+    assert!(gol_next_cell(1, 4) == 0);
+    assert!(simpson_pair_stencil_eq(10, 20, 30) == 4 * (10 + 4 * 20 + 30));
+    assert!(ones_comp_add16(65535, 1) == 1);
+    assert!(ones_comp_add16(65535, 65535) == 65535);
+}

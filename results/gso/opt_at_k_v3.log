@@ -1,0 +1,55 @@
+Found 1 predictions, using first k=1:
+
+Running evaluation for: /home/offlineartisan/code/rattlecage-evals/results/gso/rattlecage_2tasks.jsonl
+Grading instances [type: lr]:   0%|          | 0/2 [00:00<?, ?it/s]Grading instances [type: lr]:  50%|█████     | 1/2 [00:00<00:00, 15947.92it/s, exc=0, p_exp=0, succ=1, timeouts=0]Grading instances [type: lr]: 100%|██████████| 2/2 [02:27<00:00, 73.51s/it, exc=0, p_exp=0, succ=1, timeouts=0]   Grading instances [type: lr]: 100%|██████████| 2/2 [02:27<00:00, 73.51s/it, exc=0, p_exp=0, succ=2, timeouts=0]Grading instances [type: lr]: 100%|██████████| 2/2 [02:27<00:00, 73.56s/it, exc=0, p_exp=0, succ=2, timeouts=0]
+Loaded 102 instances from gso-bench/gso/test.
+Found 0 instances with empty patches.
+Running 2 unevaluated instances...
+Found 2 existing instance images.
+All instances ran successfully.
+
+=== Evaluation Summary ===
+Total instances: 102
+Instances submitted: 2
+Instances completed: 2
+Incomplete incomplete: 100
+----------
+Instances that passed: 2
+Instances with failed tests: 0
+Instances with failed patch: 0
+Instances with empty patches: 0
+Instances with errors: 0
+----------
+Instances that improved over base: 1
+Instances that improved over commit: 1
+Instances that improved over main: 0
+----------
+opt(base): 1 (0.98%) 
+opt(commit): 1 (0.98%)
+opt(main): 0 (0.00%) 
+
+Run Report: logs/run_evaluation/rattlecage_gso_v3/Rattlecage/Rattlecage.rattlecage_gso_v3.report.json
+
+
+Merging reports...
+
+=== Evaluation Summary ===
+Total instances: 102
+Instances submitted: 2
+Instances completed: 2
+Incomplete incomplete: 100
+----------
+Instances that passed: 2
+Instances with failed tests: 0
+Instances with failed patch: 0
+Instances with empty patches: 0
+Instances with base errors: 0
+Instances with errors: 0
+----------
+Instances that improved over base: 1
+Instances that improved over commit: 1
+==========
+score [opt@1]: 0.98%
+==========
+
+Results saved to reports/Rattlecage.opt@1.rattlecage_gso_v3.report.json

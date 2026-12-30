@@ -1,0 +1,61 @@
+diff --git a/scipy/stats/_multivariate.py b/scipy/stats/_multivariate.py
+index c92fd4ef3..35d99866a 100644
+--- a/scipy/stats/_multivariate.py
++++ b/scipy/stats/_multivariate.py
+@@ -3384,7 +3384,8 @@ class special_ortho_group_gen(multi_rv_generic):
+ 
+         dim = self._process_parameters(dim)
+ 
+-        H = np.eye(dim)
++        # Maintain HT = H.T so Householder updates operate on C-contiguous rows HT[n:, :]
++        HT = np.eye(dim)
+         D = np.empty((dim,))
+         for n in range(dim-1):
+             x = random_state.normal(size=(dim-n,))
+@@ -3393,15 +3394,11 @@ class special_ortho_group_gen(multi_rv_generic):
+             D[n] = np.sign(x[0]) if x[0] != 0 else 1
+             x[0] += D[n]*np.sqrt(norm2)
+             x /= np.sqrt((norm2 - x0**2 + x[0]**2) / 2.)
+-            # Householder transformation
+-            Hx = (np.eye(dim-n) - np.outer(x, x))
+-            mat = np.eye(dim)
+-            mat[n:, n:] = Hx
+-            H = np.dot(H, mat)
++            # Since Hx is symmetric, (H @ mat).T = mat @ H.T updates contiguous rows n:
++            sub = HT[n:, :]
++            sub -= np.outer(x, x @ sub)
+         D[-1] = (-1)**(dim-1)*D[:-1].prod()
+-        # Equivalent to np.dot(np.diag(D), H) but faster, apparently
+-        H = (D*H.T).T
+-        return H
++        return (D * HT).T
+ 
+ 
+ special_ortho_group = special_ortho_group_gen()
+@@ -3527,7 +3524,7 @@ class ortho_group_gen(multi_rv_generic):
+ 
+         dim = self._process_parameters(dim)
+ 
+-        H = np.eye(dim)
++        HT = np.eye(dim)
+         for n in range(dim):
+             x = random_state.normal(size=(dim-n,))
+             norm2 = np.dot(x, x)
+@@ -3536,12 +3533,11 @@ class ortho_group_gen(multi_rv_generic):
+             D = np.sign(x[0]) if x[0] != 0 else 1
+             x[0] += D * np.sqrt(norm2)
+             x /= np.sqrt((norm2 - x0**2 + x[0]**2) / 2.)
+-            # Householder transformation
+-            Hx = -D*(np.eye(dim-n) - np.outer(x, x))
+-            mat = np.eye(dim)
+-            mat[n:, n:] = Hx
+-            H = np.dot(H, mat)
+-        return H
++            sub = HT[n:, :]
++            sub -= np.outer(x, x @ sub)
++            if D > 0:
++                sub *= -1.0
++        return HT.T.copy()
+ 
+ 
+ ortho_group = ortho_group_gen()

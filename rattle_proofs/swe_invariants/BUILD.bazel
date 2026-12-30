@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+load("@rattle//bazel:rules.bzl", "rattle_library", "rattle_test")
+
+rattle_library(
+    name = "swe_invariants",
+    deps = [
+        "@rattle//library/std",
+    ],
+    visibility = ["//:__subpackages__"],
+)
+
+rattle_test(
+    name = "swe_invariants_test",
+    size = "small",
+    crate = ":swe_invariants",
+)

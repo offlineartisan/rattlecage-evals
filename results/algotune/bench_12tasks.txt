@@ -1,0 +1,16 @@
+Task                         |  Ref (ms) | Rattlecage |  Speedup | Valid
+--------------------------------------------------------------------------
+convolve_1d                  |     0.135 |      0.111 |    1.22x |  True
+correlate_1d                 |     5.381 |      2.602 |    2.07x |  True
+fft_convolution              |     8.063 |      6.746 |    1.20x |  True
+fft_cmplx_scipy_fftpack      |     2.101 |      2.098 |    1.00x |  True
+fft_real_scipy_fftpack       |     1.450 |      0.811 |    1.79x |  True
+dct_type_I_scipy_fftpack     |     1.830 |      1.943 |    0.94x |  True
+dst_type_II_scipy_fftpack    |     1.991 |      2.069 |    0.96x |  True
+cumulative_simpson_1d        |     4.570 |      0.154 |   29.58x |  True
+cholesky_factorization       |     3.908 |      2.847 |    1.37x |  True
+firls                        |     4.086 |      0.898 |    4.55x | False
+base64_encoding              |     4.414 |      0.147 |   30.04x |  True
+aes_gcm_encryption           |     0.202 |      0.207 |    0.98x |  True
+--------------------------------------------------------------------------
+Rattlecage 12-task geometric mean: 2.34x | Valid: 11/12

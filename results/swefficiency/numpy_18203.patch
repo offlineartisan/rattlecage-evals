@@ -1,0 +1,47 @@
+diff --git a/numpy/lib/function_base.py b/numpy/lib/function_base.py
+index 07d8a4269..5f637c8ad 100644
+--- a/numpy/lib/function_base.py
++++ b/numpy/lib/function_base.py
+@@ -4333,6 +4333,42 @@ def quantile(a,
+        The American Statistician, 50(4), pp. 361-365, 1996
+ 
+     """
++    # Fast path for scalar float quantile on 1-D real floating ndarray
++    if (
++        axis is None
++        and out is None
++        and not keepdims
++        and interpolation == "linear"
++        and type(a) is np.ndarray
++        and a.ndim == 1
++        and a.dtype.kind == "f"
++        and type(q) in (float, int)
++    ):
++        qf = float(q)
++        if not (0.0 <= qf <= 1.0):
++            raise ValueError("Quantiles must be in the range [0, 1]")
++        n = a.shape[0]
++        if n > 0:
++            arr = a if overwrite_input else a.copy()
++            vidx = (n - 1) * qf
++            lo = int(vidx)
++            hi = lo + 1 if lo < n - 1 else lo
++            if hi == lo:
++                arr.partition((lo, n - 1))
++            else:
++                arr.partition((lo, hi, n - 1))
++            last = arr[n - 1]
++            if last != last:  # NaN check
++                return a.dtype.type(np.nan)
++            a_val = arr[lo]
++            if hi == lo:
++                return a_val
++            b_val = arr[hi]
++            t = vidx - lo
++            diff = b_val - a_val
++            if t >= 0.5:
++                return a.dtype.type(b_val - diff * (1.0 - t))
++            return a.dtype.type(a_val + diff * t)
+     q = np.asanyarray(q)
+     if not _quantile_is_valid(q):
+         raise ValueError("Quantiles must be in the range [0, 1]")

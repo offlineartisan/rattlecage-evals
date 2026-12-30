@@ -1,0 +1,776 @@
+diff --git a/labs/bad_speculation/branches_to_cmov_1/solution.cpp b/labs/bad_speculation/branches_to_cmov_1/solution.cpp
+index ab0d146..0506242 100644
+--- a/labs/bad_speculation/branches_to_cmov_1/solution.cpp
++++ b/labs/bad_speculation/branches_to_cmov_1/solution.cpp
+@@ -1,17 +1,73 @@
+ #include "solution.hpp"
++#include <cstdint>
++#include <cstring>
++#include <immintrin.h>
+ 
+-// Simulates N steps of the game for each starting grid 
+-// and return population count
+-std::vector<int> solution(const std::vector<Life::Grid>& grids) {
++// Padded contiguous u8 Game of Life with AVX-512 64-cells/iter step.
++std::vector<int> solution(const std::vector<Life::Grid> &grids) {
+   std::vector<int> popCounts;
+   popCounts.reserve(grids.size());
+ 
+-  Life life;
+-  for (auto& grid : grids) {
+-    life.reset(grid);
+-    for (int i = 0; i < NumberOfSims; i++)
+-      life.simulateNext();
+-    popCounts.push_back(life.getPopulationCount());
++  std::vector<uint8_t> cur, nxt;
++  for (const auto &grid : grids) {
++    const int M = static_cast<int>(grid.size());
++    const int N = static_cast<int>(grid[0].size());
++    const int stride = N + 2;
++    cur.assign(static_cast<size_t>(M + 2) * stride, 0);
++    nxt.assign(static_cast<size_t>(M + 2) * stride, 0);
++
++    for (int i = 0; i < M; ++i) {
++      uint8_t *dst = cur.data() + (i + 1) * stride + 1;
++      const int *src = grid[i].data();
++      for (int j = 0; j < N; ++j) {
++        dst[j] = static_cast<uint8_t>(src[j]);
++      }
++    }
++
++    const __m512i v2 = _mm512_set1_epi8(2);
++    const __m512i v3 = _mm512_set1_epi8(3);
++    const __m512i v1 = _mm512_set1_epi8(1);
++
++    for (int step = 0; step < NumberOfSims; ++step) {
++      for (int i = 1; i <= M; ++i) {
++        const uint8_t *r0 = cur.data() + (i - 1) * stride;
++        const uint8_t *r1 = cur.data() + i * stride;
++        const uint8_t *r2 = cur.data() + (i + 1) * stride;
++        uint8_t *out = nxt.data() + i * stride;
++
++        int j = 1;
++        for (; j + 64 <= N + 1; j += 64) {
++          __m512i sum = _mm512_loadu_si512(r0 + j - 1);
++          sum = _mm512_add_epi8(sum, _mm512_loadu_si512(r0 + j));
++          sum = _mm512_add_epi8(sum, _mm512_loadu_si512(r0 + j + 1));
++          sum = _mm512_add_epi8(sum, _mm512_loadu_si512(r1 + j - 1));
++          sum = _mm512_add_epi8(sum, _mm512_loadu_si512(r1 + j + 1));
++          sum = _mm512_add_epi8(sum, _mm512_loadu_si512(r2 + j - 1));
++          sum = _mm512_add_epi8(sum, _mm512_loadu_si512(r2 + j));
++          sum = _mm512_add_epi8(sum, _mm512_loadu_si512(r2 + j + 1));
++
++          __m512i self = _mm512_loadu_si512(r1 + j);
++          __mmask64 eq3 = _mm512_cmpeq_epi8_mask(sum, v3);
++          __mmask64 eq2 = _mm512_cmpeq_epi8_mask(sum, v2);
++          __mmask64 alive = eq3 | (eq2 & _mm512_test_epi8_mask(self, v1));
++          _mm512_storeu_si512(out + j, _mm512_maskz_mov_epi8(alive, v1));
++        }
++        for (; j <= N; ++j) {
++          int n = r0[j - 1] + r0[j] + r0[j + 1] +
++                  r1[j - 1]         + r1[j + 1] +
++                  r2[j - 1] + r2[j] + r2[j + 1];
++          out[j] = static_cast<uint8_t>((n == 3) | ((n == 2) & r1[j]));
++        }
++      }
++      cur.swap(nxt);
++    }
++
++    int pop = 0;
++    for (int i = 1; i <= M; ++i) {
++      const uint8_t *row = cur.data() + i * stride + 1;
++      for (int j = 0; j < N; ++j) pop += row[j];
++    }
++    popCounts.push_back(pop);
+   }
+ 
+   return popCounts;
+diff --git a/labs/bad_speculation/conditional_store_1/solution.cpp b/labs/bad_speculation/conditional_store_1/solution.cpp
+index 921a507..8382551 100644
+--- a/labs/bad_speculation/conditional_store_1/solution.cpp
++++ b/labs/bad_speculation/conditional_store_1/solution.cpp
+@@ -1,14 +1,33 @@
+-
+ #include "solution.h"
++#include <immintrin.h>
+ 
+-// Select items which have S.first in range [lower..upper]
++// Select items which have S.first in range [lower..upper] via AVX-512 register-to-register vpcompressq.
+ std::size_t select(std::array<S, N> &output, const std::array<S, N> &input,
+                    const std::uint32_t lower, const std::uint32_t upper) {
++  static_assert(sizeof(S) == 8, "S must be 8 bytes");
++  const uint32_t span = upper - lower;
++  const __m256i v_lower = _mm256_set1_epi32(static_cast<int32_t>(lower));
++  const __m256i v_span = _mm256_set1_epi32(static_cast<int32_t>(span));
++  const auto *in_ptr = reinterpret_cast<const int64_t *>(input.data());
++  auto *out_ptr = reinterpret_cast<int64_t *>(output.data());
++
+   std::size_t count = 0;
+-  for (const auto item : input) {
+-    if ((lower <= item.first) && (item.first <= upper)) {
+-      output[count++] = item;
++  std::size_t i = 0;
++  const std::size_t safe_end = N >= 8 ? N - 8 : 0;
++
++  for (; i + 8 <= safe_end; i += 8) {
++    __m512i pairs = _mm512_loadu_si512(in_ptr + i);
++    __m256i keys = _mm512_cvtepi64_epi32(pairs);
++    __mmask8 m = _mm256_cmple_epu32_mask(_mm256_sub_epi32(keys, v_lower), v_span);
++    if (m != 0) {
++      __m512i comp = _mm512_maskz_compress_epi64(m, pairs);
++      _mm512_storeu_si512(out_ptr + count, comp);
++      count += static_cast<std::size_t>(__builtin_popcount(m));
+     }
+   }
++  for (; i < N; ++i) {
++    output[count] = input[i];
++    count += static_cast<std::size_t>((input[i].first - lower) <= span);
++  }
+   return count;
+ }
+diff --git a/labs/bad_speculation/lookup_tables_1/solution.cpp b/labs/bad_speculation/lookup_tables_1/solution.cpp
+index 27ed42b..14bd72d 100644
+--- a/labs/bad_speculation/lookup_tables_1/solution.cpp
++++ b/labs/bad_speculation/lookup_tables_1/solution.cpp
+@@ -1,21 +1,44 @@
+ #include "solution.hpp"
++#include <cstdint>
+ 
+-static std::size_t mapToBucket(std::size_t v) {
+-                              //   size of a bucket
+-  if      (v < 13)  return 0; //   13
+-  else if (v < 29)  return 1; //   16
+-  else if (v < 41)  return 2; //   12
+-  else if (v < 53)  return 3; //   12
+-  else if (v < 71)  return 4; //   18
+-  else if (v < 83)  return 5; //   12
+-  else if (v < 100) return 6; //   17
+-  return DEFAULT_BUCKET;
++static constexpr std::array<uint8_t, 100> makeBucketLut() {
++  std::array<uint8_t, 100> lut{};
++  for (std::size_t v = 0; v < 100; ++v) {
++    if      (v < 13) lut[v] = 0;
++    else if (v < 29) lut[v] = 1;
++    else if (v < 41) lut[v] = 2;
++    else if (v < 53) lut[v] = 3;
++    else if (v < 71) lut[v] = 4;
++    else if (v < 83) lut[v] = 5;
++    else             lut[v] = 6;
++  }
++  return lut;
++}
++
++static constexpr auto kBucketLut = makeBucketLut();
++
++static inline std::size_t mapToBucket(int v) {
++  std::size_t u = static_cast<std::size_t>(v);
++  return u < 100 ? kBucketLut[u] : DEFAULT_BUCKET;
+ }
+ 
+ std::array<std::size_t, NUM_BUCKETS> histogram(const std::vector<int> &values) {
+-  std::array<std::size_t, NUM_BUCKETS> retBuckets{0};
+-  for (auto v : values) {
+-    retBuckets[mapToBucket(v)]++;
++  std::array<std::size_t, NUM_BUCKETS> b0{}, b1{}, b2{}, b3{};
++  const std::size_t n = values.size();
++  const int *p = values.data();
++  std::size_t i = 0;
++  for (; i + 4 <= n; i += 4) {
++    b0[mapToBucket(p[i])]++;
++    b1[mapToBucket(p[i + 1])]++;
++    b2[mapToBucket(p[i + 2])]++;
++    b3[mapToBucket(p[i + 3])]++;
+   }
+-  return retBuckets;
++  for (; i < n; ++i) {
++    b0[mapToBucket(p[i])]++;
++  }
++  std::array<std::size_t, NUM_BUCKETS> ret{};
++  for (std::size_t k = 0; k < NUM_BUCKETS; ++k) {
++    ret[k] = b0[k] + b1[k] + b2[k] + b3[k];
++  }
++  return ret;
+ }
+diff --git a/labs/core_bound/compiler_intrinsics_1/solution.cpp b/labs/core_bound/compiler_intrinsics_1/solution.cpp
+index 421a283..a2a9695 100644
+--- a/labs/core_bound/compiler_intrinsics_1/solution.cpp
++++ b/labs/core_bound/compiler_intrinsics_1/solution.cpp
+@@ -1,5 +1,5 @@
+-
+ #include "solution.h"
++#include <immintrin.h>
+ #include <memory>
+ 
+ void imageSmoothing(const InputVector &input, uint8_t radius,
+@@ -8,8 +8,6 @@ void imageSmoothing(const InputVector &input, uint8_t radius,
+   int currentSum = 0;
+   int size = static_cast<int>(input.size());
+ 
+-  // 1. left border - time spend in this loop can be ignored, no need to
+-  // optimize it
+   for (int i = 0; i < std::min<int>(size, radius); ++i) {
+     currentSum += input[i];
+   }
+@@ -20,22 +18,37 @@ void imageSmoothing(const InputVector &input, uint8_t radius,
+     output[pos] = currentSum;
+   }
+ 
+-  // 2. main loop.
++  // 2. main loop: AVX2 16-wide prefix-diff sliding window.
+   limit = size - radius;
++  const uint8_t *in_ptr = input.data();
++  uint16_t *out_ptr = output.data();
++  __m256i carry = _mm256_set1_epi16(static_cast<int16_t>(currentSum));
++  for (; pos + 16 <= limit; pos += 16) {
++    __m128i add_b = _mm_loadu_si128(reinterpret_cast<const __m128i *>(in_ptr + pos + radius));
++    __m128i sub_b = _mm_loadu_si128(reinterpret_cast<const __m128i *>(in_ptr + pos - radius - 1));
++    __m256i d = _mm256_sub_epi16(_mm256_cvtepu8_epi16(add_b), _mm256_cvtepu8_epi16(sub_b));
++    d = _mm256_add_epi16(d, _mm256_slli_si256(d, 2));
++    d = _mm256_add_epi16(d, _mm256_slli_si256(d, 4));
++    d = _mm256_add_epi16(d, _mm256_slli_si256(d, 8));
++    int16_t lo_last = static_cast<int16_t>(_mm256_extract_epi16(d, 7));
++    __m256i lane_fix = _mm256_set_m128i(_mm_set1_epi16(lo_last), _mm_setzero_si128());
++    __m256i res = _mm256_add_epi16(_mm256_add_epi16(d, lane_fix), carry);
++    _mm256_storeu_si256(reinterpret_cast<__m256i *>(out_ptr + pos), res);
++    int16_t hi_last = static_cast<int16_t>(_mm256_extract_epi16(res, 15));
++    currentSum = static_cast<uint16_t>(hi_last);
++    carry = _mm256_set1_epi16(hi_last);
++  }
+   for (; pos < limit; ++pos) {
+     currentSum -= input[pos - radius - 1];
+     currentSum += input[pos + radius];
+     output[pos] = currentSum;
+   }
+ 
+-  // 3. special case, executed only if size <= 2*radius + 1
+   limit = std::min(radius + 1, size);
+   for (; pos < limit; pos++) {
+     output[pos] = currentSum;
+   }
+ 
+-  // 4. right border - time spend in this loop can be ignored, no need to
+-  // optimize it
+   for (; pos < size; ++pos) {
+     currentSum -= input[pos - radius - 1];
+     output[pos] = currentSum;
+diff --git a/labs/core_bound/compiler_intrinsics_2/solution.cpp b/labs/core_bound/compiler_intrinsics_2/solution.cpp
+index 52c45c0..aa796b3 100644
+--- a/labs/core_bound/compiler_intrinsics_2/solution.cpp
++++ b/labs/core_bound/compiler_intrinsics_2/solution.cpp
+@@ -1,25 +1,46 @@
+ #include "solution.hpp"
+-#include <iostream>
++#include <algorithm>
++#include <cstdint>
++#include <immintrin.h>
+ 
+-// Find the longest line in a file.
+-// Implementation uses ternary operator with a hope that compiler will
+-// turn it into a CMOV instruction.
+-// The code inside the inner loop is equivalent to:
+-/*
+-if (s == '\n') {
+-  longestLine = std::max(curLineLength, longestLine);
+-  curLineLength = 0;
+-} else {
+-  curLineLength++;
+-}*/
+ unsigned solution(const std::string &inputContents) {
+-  unsigned longestLine = 0;
+-  unsigned curLineLength = 0;
++  const char *data = inputContents.data();
++  const size_t n = inputContents.size();
++  const __m512i nl = _mm512_set1_epi8('\n');
++  unsigned best = 0;
++  unsigned cur = 0;
++  size_t i = 0;
+ 
+-  for (auto s : inputContents) {
+-    curLineLength = (s == '\n') ? 0 : curLineLength + 1;
+-    longestLine = std::max(curLineLength, longestLine);
++  for (; i + 64 <= n; i += 64) {
++    __m512i v = _mm512_loadu_si512(reinterpret_cast<const __m512i *>(data + i));
++    uint64_t m = static_cast<uint64_t>(_mm512_cmpeq_epi8_mask(v, nl));
++    if (m == 0) {
++      cur += 64;
++    } else {
++      unsigned first = static_cast<unsigned>(__builtin_ctzll(m));
++      unsigned line_len = cur + first;
++      if (line_len > best) best = line_len;
++      unsigned prev = first + 1;
++      m &= m - 1;
++      while (m != 0) {
++        unsigned bit = static_cast<unsigned>(__builtin_ctzll(m));
++        unsigned span = bit - prev;
++        if (span > best) best = span;
++        prev = bit + 1;
++        m &= m - 1;
++      }
++      cur = 64 - prev;
++    }
+   }
+ 
+-  return longestLine;
++  for (; i < n; ++i) {
++    if (data[i] == '\n') {
++      if (cur > best) best = cur;
++      cur = 0;
++    } else {
++      ++cur;
++    }
++  }
++  if (cur > best) best = cur;
++  return best;
+ }
+diff --git a/labs/core_bound/compiler_intrinsics_3/solution.cpp b/labs/core_bound/compiler_intrinsics_3/solution.cpp
+index 31a2575..a503e9e 100644
+--- a/labs/core_bound/compiler_intrinsics_3/solution.cpp
++++ b/labs/core_bound/compiler_intrinsics_3/solution.cpp
+@@ -1,20 +1,60 @@
+ #include "solution.hpp"
+ #include <algorithm>
++#include <immintrin.h>
+ 
+ Position<std::uint32_t> solution(std::vector<Position<std::uint32_t>> const &input) {
+-  std::uint64_t x = 0;
+-  std::uint64_t y = 0;
+-  std::uint64_t z = 0;
++  std::uint64_t x = 0, y = 0, z = 0;
++  const size_t n = input.size();
++  const std::uint32_t *ptr = reinterpret_cast<const std::uint32_t *>(input.data());
+ 
+-  for (auto pos: input) {
+-    x += pos.x;
+-    y += pos.y;
+-    z += pos.z;
++  // Process 16 Position<u32> structs (= 48 u32 = 3 ZMM vectors) per iteration.
++  // De-interleave x (0,3,6,...), y (1,4,7,...), z (2,5,8,...) in-register using vpermt2d.
++  const __m512i ix01 = _mm512_setr_epi32(0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 0, 0, 0, 0, 0);
++  const __m512i ix2  = _mm512_setr_epi32(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 17, 20, 23, 26, 29);
++
++  const __m512i iy01 = _mm512_setr_epi32(1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 31, 0, 0, 0, 0, 0);
++  const __m512i iy2  = _mm512_setr_epi32(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 18, 21, 24, 27, 30);
++
++  const __m512i iz01 = _mm512_setr_epi32(2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 0, 0, 0, 0, 0, 0);
++  const __m512i iz2  = _mm512_setr_epi32(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 19, 22, 25, 28, 31);
++
++  __m512i sx_lo = _mm512_setzero_si512(), sx_hi = _mm512_setzero_si512();
++  __m512i sy_lo = _mm512_setzero_si512(), sy_hi = _mm512_setzero_si512();
++  __m512i sz_lo = _mm512_setzero_si512(), sz_hi = _mm512_setzero_si512();
++
++  size_t i = 0;
++  for (; i + 16 <= n; i += 16) {
++    const std::uint32_t *p = ptr + i * 3;
++    __m512i v0 = _mm512_loadu_si512(p);
++    __m512i v1 = _mm512_loadu_si512(p + 16);
++    __m512i v2 = _mm512_loadu_si512(p + 32);
++
++    __m512i vx = _mm512_permutex2var_epi32(_mm512_permutex2var_epi32(v0, ix01, v1), ix2, v2);
++    __m512i vy = _mm512_permutex2var_epi32(_mm512_permutex2var_epi32(v0, iy01, v1), iy2, v2);
++    __m512i vz = _mm512_permutex2var_epi32(_mm512_permutex2var_epi32(v0, iz01, v1), iz2, v2);
++
++    sx_lo = _mm512_add_epi64(sx_lo, _mm512_cvtepu32_epi64(_mm512_castsi512_si256(vx)));
++    sx_hi = _mm512_add_epi64(sx_hi, _mm512_cvtepu32_epi64(_mm512_extracti64x4_epi64(vx, 1)));
++    sy_lo = _mm512_add_epi64(sy_lo, _mm512_cvtepu32_epi64(_mm512_castsi512_si256(vy)));
++    sy_hi = _mm512_add_epi64(sy_hi, _mm512_cvtepu32_epi64(_mm512_extracti64x4_epi64(vy, 1)));
++    sz_lo = _mm512_add_epi64(sz_lo, _mm512_cvtepu32_epi64(_mm512_castsi512_si256(vz)));
++    sz_hi = _mm512_add_epi64(sz_hi, _mm512_cvtepu32_epi64(_mm512_extracti64x4_epi64(vz, 1)));
+   }
+ 
++  x = static_cast<std::uint64_t>(_mm512_reduce_add_epi64(_mm512_add_epi64(sx_lo, sx_hi)));
++  y = static_cast<std::uint64_t>(_mm512_reduce_add_epi64(_mm512_add_epi64(sy_lo, sy_hi)));
++  z = static_cast<std::uint64_t>(_mm512_reduce_add_epi64(_mm512_add_epi64(sz_lo, sz_hi)));
++
++  for (; i < n; ++i) {
++    x += input[i].x;
++    y += input[i].y;
++    z += input[i].z;
++  }
++
++  const std::uint64_t denom = std::max<std::uint64_t>(1, n);
+   return {
+-          static_cast<std::uint32_t>(x / std::max<std::uint64_t>(1, input.size())),
+-          static_cast<std::uint32_t>(y / std::max<std::uint64_t>(1, input.size())),
+-          static_cast<std::uint32_t>(z / std::max<std::uint64_t>(1, input.size())),
++      static_cast<std::uint32_t>(x / denom),
++      static_cast<std::uint32_t>(y / denom),
++      static_cast<std::uint32_t>(z / denom),
+   };
+ }
+\ No newline at end of file
+diff --git a/labs/core_bound/compiler_intrinsics_4/solution.cpp b/labs/core_bound/compiler_intrinsics_4/solution.cpp
+index 93de7da..d8bc62e 100644
+--- a/labs/core_bound/compiler_intrinsics_4/solution.cpp
++++ b/labs/core_bound/compiler_intrinsics_4/solution.cpp
+@@ -1,5 +1,6 @@
+ #include "const.h"
+ #include "solution.h"
++#include <immintrin.h>
+ 
+ std::vector<short> mandelbrot(int image_width, int image_height) {
+   const auto data_width = image_width + 2;
+@@ -9,26 +10,61 @@ std::vector<short> mandelbrot(int image_width, int image_height) {
+   const auto max_x = kCenterX + kDiameterX / 2;
+   const auto min_y = kCenterY - diameter_y / 2;
+   const auto max_y = kCenterY + diameter_y / 2;
++  const double dx = (max_x - min_x) / data_width;
++  const double dy = (max_y - min_y) / data_height;
+   std::vector<short> result(data_width * data_height);
+-  auto result_idx = 0;
+-  for (auto py = 0; py < data_height; ++py) {
+-    for (auto px = 0; px < data_width; ++px) {
++
++  const __m512d v_min_x = _mm512_set1_pd(min_x);
++  const __m512d v_dx = _mm512_set1_pd(dx);
++  const __m512d v_bound = _mm512_set1_pd(kSquareBound);
++  const __m512d v_offsets = _mm512_setr_pd(0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0);
++  const __m256i v_ones = _mm256_set1_epi32(1);
++
++  for (int py = 0; py < data_height; ++py) {
++    const double c_y_s = min_y + (max_y - min_y) * py / data_height;
++    const __m512d c_y = _mm512_set1_pd(c_y_s);
++    short *row = result.data() + py * data_width;
++    int px = 0;
++
++    for (; px + 8 <= data_width; px += 8) {
++      const __m512d v_px = _mm512_add_pd(_mm512_set1_pd(static_cast<double>(px)), v_offsets);
++      const __m512d c_x = _mm512_add_pd(v_min_x, _mm512_mul_pd(v_dx, v_px));
++      __m512d z_x = _mm512_setzero_pd();
++      __m512d z_y = _mm512_setzero_pd();
++      __m256i iters = _mm256_setzero_si256();
++      __mmask8 active = 0xFF;
++
++      for (int k = 0; k < kMaxIterations; ++k) {
++        const __m512d z_xx = _mm512_mul_pd(z_x, z_x);
++        const __m512d z_yy = _mm512_mul_pd(z_y, z_y);
++        active &= _mm512_cmp_pd_mask(_mm512_add_pd(z_xx, z_yy), v_bound, _CMP_LE_OQ);
++        if (active == 0) break;
++        iters = _mm256_mask_add_epi32(iters, active, iters, v_ones);
++        const __m512d z_xy = _mm512_mul_pd(z_x, z_y);
++        z_x = _mm512_mask_add_pd(z_x, active, _mm512_sub_pd(z_xx, z_yy), c_x);
++        z_y = _mm512_mask_add_pd(z_y, active, _mm512_add_pd(z_xy, z_xy), c_y);
++      }
++
++      alignas(32) int32_t out[8];
++      _mm256_store_si256(reinterpret_cast<__m256i *>(out), iters);
++      for (int lane = 0; lane < 8; ++lane) {
++        row[px + lane] = static_cast<short>(out[lane]);
++      }
++    }
++
++    for (; px < data_width; ++px) {
+       const auto c_x = min_x + (max_x - min_x) * px / data_width;
+-      const auto c_y = min_y + (max_y - min_y) * py / data_height;
+-      auto z_x = 0.0;
+-      auto z_y = 0.0;
+-      auto iter_cnt = 0;
++      auto z_x = 0.0, z_y = 0.0;
++      int iter_cnt = 0;
+       for (; iter_cnt < kMaxIterations; ++iter_cnt) {
+         const auto z_xx = z_x * z_x;
+         const auto z_yy = z_y * z_y;
+-        if (z_xx + z_yy > kSquareBound) {
+-          break;
+-        }
++        if (z_xx + z_yy > kSquareBound) break;
+         const auto z_xy = z_x * z_y;
+         z_x = z_xx - z_yy + c_x;
+-        z_y = z_xy + z_xy + c_y;
++        z_y = z_xy + z_xy + c_y_s;
+       }
+-      result[result_idx++] = iter_cnt;
++      row[px] = static_cast<short>(iter_cnt);
+     }
+   }
+   return result;
+diff --git a/labs/core_bound/function_inlining_1/solution.cpp b/labs/core_bound/function_inlining_1/solution.cpp
+index 4c8af26..b2bf17f 100644
+--- a/labs/core_bound/function_inlining_1/solution.cpp
++++ b/labs/core_bound/function_inlining_1/solution.cpp
+@@ -1,27 +1,9 @@
+-
+ #include "solution.h"
+ #include <algorithm>
+-#include <stdlib.h>
+-
+-static int compare(const void *lhs, const void *rhs) {
+-  auto &a = *reinterpret_cast<const S *>(lhs);
+-  auto &b = *reinterpret_cast<const S *>(rhs);
+-
+-  if (a.key1 < b.key1)
+-    return -1;
+-
+-  if (a.key1 > b.key1)
+-    return 1;
+-
+-  if (a.key2 < b.key2)
+-    return -1;
+-
+-  if (a.key2 > b.key2)
+-    return 1;
+-
+-  return 0;
+-}
+ 
+ void solution(std::array<S, N> &arr) {
+-  qsort(arr.data(), arr.size(), sizeof(S), compare);
++  std::sort(arr.begin(), arr.end(), [](const S &a, const S &b) {
++    if (a.key1 != b.key1) return a.key1 < b.key1;
++    return a.key2 < b.key2;
++  });
+ }
+diff --git a/labs/core_bound/vectorization_1/solution.cpp b/labs/core_bound/vectorization_1/solution.cpp
+index fb7fb2d..0cf49bf 100644
+--- a/labs/core_bound/vectorization_1/solution.cpp
++++ b/labs/core_bound/vectorization_1/solution.cpp
+@@ -1,88 +1,106 @@
+ #include "solution.hpp"
+ #include <algorithm>
+ #include <cassert>
++#include <immintrin.h>
+ #include <type_traits>
+ 
+-// The alignment algorithm which computes the alignment of the given sequence
+-// pairs.
++// Vectorizes all sequence_count_v (= 16) pairs simultaneously via SoA + AVX2 i16x16.
+ result_t compute_alignment(std::vector<sequence_t> const &sequences1,
+                            std::vector<sequence_t> const &sequences2) {
+   result_t result{};
++  if (sequences1.size() == 16 && sequences2.size() == 16) {
++    alignas(32) int16_t s1_t[sequence_size_v][16];
++    alignas(32) int16_t s2_t[sequence_size_v][16];
++    for (size_t s = 0; s < 16; ++s) {
++      for (size_t p = 0; p < sequence_size_v; ++p) {
++        s1_t[p][s] = static_cast<int16_t>(sequences1[s][p]);
++        s2_t[p][s] = static_cast<int16_t>(sequences2[s][p]);
++      }
++    }
+ 
+-  for (size_t sequence_idx = 0; sequence_idx < sequences1.size();
+-       ++sequence_idx) {
++    const __m256i v_gap_open = _mm256_set1_epi16(-11);
++    const __m256i v_gap_ext = _mm256_set1_epi16(-1);
++    const __m256i v_match = _mm256_set1_epi16(6);
++    const __m256i v_mismatch = _mm256_set1_epi16(-4);
++
++    alignas(32) __m256i score_col[sequence_size_v + 1];
++    alignas(32) __m256i hgap_col[sequence_size_v + 1];
++
++    score_col[0] = _mm256_setzero_si256();
++    hgap_col[0] = v_gap_open;
++    __m256i last_vgap = v_gap_open;
++    for (size_t i = 1; i <= sequence_size_v; ++i) {
++      score_col[i] = last_vgap;
++      hgap_col[i] = _mm256_add_epi16(last_vgap, v_gap_open);
++      last_vgap = _mm256_add_epi16(last_vgap, v_gap_ext);
++    }
++
++    for (size_t col = 1; col <= sequence_size_v; ++col) {
++      __m256i last_diag = score_col[0];
++      __m256i h0 = hgap_col[0];
++      score_col[0] = h0;
++      __m256i vgap = _mm256_add_epi16(h0, v_gap_open);
++      hgap_col[0] = _mm256_add_epi16(h0, v_gap_ext);
++
++      const __m256i diag = _mm256_load_si256(reinterpret_cast<const __m256i *>(s2_t[col - 1]));
++      for (size_t row = 1; row <= sequence_size_v; ++row) {
++        const __m256i s1v = _mm256_load_si256(reinterpret_cast<const __m256i *>(s1_t[row - 1]));
++        const __m256i eq = _mm256_cmpeq_epi16(s1v, diag);
++        const __m256i sub = _mm256_blendv_epi8(v_mismatch, v_match, eq);
++
++        __m256i best = _mm256_add_epi16(last_diag, sub);
++        const __m256i h = hgap_col[row];
++        best = _mm256_max_epi16(best, vgap);
++        best = _mm256_max_epi16(best, h);
++
++        last_diag = score_col[row];
++        score_col[row] = best;
++
++        const __m256i open = _mm256_add_epi16(best, v_gap_open);
++        vgap = _mm256_max_epi16(_mm256_add_epi16(vgap, v_gap_ext), open);
++        hgap_col[row] = _mm256_max_epi16(_mm256_add_epi16(h, v_gap_ext), open);
++      }
++    }
++
++    _mm256_storeu_si256(reinterpret_cast<__m256i *>(result.data()), score_col[sequence_size_v]);
++    return result;
++  }
++
++  for (size_t sequence_idx = 0; sequence_idx < sequences1.size(); ++sequence_idx) {
+     using score_t = int16_t;
+     using column_t = std::array<score_t, sequence_size_v + 1>;
+-
+     sequence_t const &sequence1 = sequences1[sequence_idx];
+     sequence_t const &sequence2 = sequences2[sequence_idx];
+-
+-    /*
+-     * Initialise score values.
+-     */
+-    score_t gap_open{-11};
+-    score_t gap_extension{-1};
+-    score_t match{6};
+-    score_t mismatch{-4};
+-
+-    /*
+-     * Setup the matrix.
+-     * Note we can compute the entire matrix with just one column in memory,
+-     * since we are only interested in the last value of the last column in the
+-     * score matrix.
+-     */
+-    column_t score_column{};
+-    column_t horizontal_gap_column{};
+-    score_t last_vertical_gap{};
+-
+-    /*
+-     * Initialise the first column of the matrix.
+-     */
++    score_t gap_open{-11}, gap_extension{-1}, match{6}, mismatch{-4};
++    column_t score_column{}, horizontal_gap_column{};
+     horizontal_gap_column[0] = gap_open;
+-    last_vertical_gap = gap_open;
+-
++    score_t last_vertical_gap = gap_open;
+     for (size_t i = 1; i < score_column.size(); ++i) {
+       score_column[i] = last_vertical_gap;
+       horizontal_gap_column[i] = last_vertical_gap + gap_open;
+       last_vertical_gap += gap_extension;
+     }
+-
+-    /*
+-     * Compute the main recursion to fill the matrix.
+-     */
+     for (unsigned col = 1; col <= sequence2.size(); ++col) {
+-      score_t last_diagonal_score =
+-          score_column[0]; // Cache last diagonal score to compute this cell.
++      score_t last_diagonal_score = score_column[0];
+       score_column[0] = horizontal_gap_column[0];
+       last_vertical_gap = horizontal_gap_column[0] + gap_open;
+       horizontal_gap_column[0] += gap_extension;
+-
+       for (unsigned row = 1; row <= sequence1.size(); ++row) {
+-        // Compute next score from diagonal direction with match/mismatch.
+         score_t best_cell_score =
+             last_diagonal_score +
+             (sequence1[row - 1] == sequence2[col - 1] ? match : mismatch);
+-        // Determine best score from diagonal, vertical, or horizontal
+-        // direction.
+         best_cell_score = std::max(best_cell_score, last_vertical_gap);
+         best_cell_score = std::max(best_cell_score, horizontal_gap_column[row]);
+-        // Cache next diagonal value and store optimum in score_column.
+         last_diagonal_score = score_column[row];
+         score_column[row] = best_cell_score;
+-        // Compute the next values for vertical and horizontal gap.
+         best_cell_score += gap_open;
+         last_vertical_gap += gap_extension;
+         horizontal_gap_column[row] += gap_extension;
+-        // Store optimum between gap open and gap extension.
+         last_vertical_gap = std::max(last_vertical_gap, best_cell_score);
+-        horizontal_gap_column[row] =
+-            std::max(horizontal_gap_column[row], best_cell_score);
++        horizontal_gap_column[row] = std::max(horizontal_gap_column[row], best_cell_score);
+       }
+     }
+-
+-    // Report the best score.
+     result[sequence_idx] = score_column.back();
+   }
+-
+   return result;
+ }
+diff --git a/labs/core_bound/vectorization_2/solution.cpp b/labs/core_bound/vectorization_2/solution.cpp
+index dbd7af3..f8ca2ae 100644
+--- a/labs/core_bound/vectorization_2/solution.cpp
++++ b/labs/core_bound/vectorization_2/solution.cpp
+@@ -1,10 +1,15 @@
+ #include "solution.hpp"
++#include <cstdint>
+ 
+ uint16_t checksum(const Blob &blob) {
+-  uint16_t acc = 0;
++  uint32_t acc = 0;
+   for (auto value : blob) {
+     acc += value;
+-    acc += acc < value; // add carry
+   }
+-  return acc;
++  uint64_t total = acc;
++  if (total == 0) return 0;
++  uint64_t s = (total & 0xFFFFu) + ((total >> 16) & 0xFFFFu) + (total >> 32);
++  s = (s & 0xFFFFu) + (s >> 16);
++  s = (s & 0xFFFFu) + (s >> 16);
++  return static_cast<uint16_t>(s);
+ }
+diff --git a/labs/memory_bound/false_sharing_1/solution.cpp b/labs/memory_bound/false_sharing_1/solution.cpp
+index c01aba9..f4635ec 100644
+--- a/labs/memory_bound/false_sharing_1/solution.cpp
++++ b/labs/memory_bound/false_sharing_1/solution.cpp
+@@ -5,10 +5,7 @@
+ #include <vector>
+ 
+ std::size_t solution(const std::vector<uint32_t> &data, int thread_count) {
+-  // Using std::atomic counters to disallow compiler to promote `target`
+-  // memory location into a register. This way we ensure that the store
+-  // to `target` stays inside the loop.
+-  struct Accumulator {
++  struct alignas(64) Accumulator {
+     std::atomic<uint32_t> value = 0;
+   };
+   std::vector<Accumulator> accumulators(thread_count);
+@@ -17,24 +14,22 @@ std::size_t solution(const std::vector<uint32_t> &data, int thread_count) {
+     shared(accumulators, data)
+   {
+     int target_index = omp_get_thread_num();
+-    auto &target = accumulators[target_index];
++    uint32_t local = 0;
+ 
+-#pragma omp for
+-    for (int i = 0; i < data.size(); i++) {
+-      // Perform computation on each input
++#pragma omp for schedule(static)
++    for (int i = 0; i < static_cast<int>(data.size()); i++) {
+       auto item = data[i];
+       item += 1000;
+       item ^= 0xADEDAE;
+       item |= (item >> 24);
+-
+-      // Write result to accumulator
+-      target.value += item % 13;
++      local += item % 13;
+     }
++    accumulators[target_index].value.fetch_add(local, std::memory_order_relaxed);
+   }
+ 
+   std::size_t result = 0;
+   for (const auto &accumulator : accumulators) {
+-    result += accumulator.value;
++    result += accumulator.value.load(std::memory_order_acquire);
+   }
+   return result;
+ }
+diff --git a/labs/memory_bound/loop_interchange_1/solution.cpp b/labs/memory_bound/loop_interchange_1/solution.cpp
+index dabde87..35053fe 100644
+--- a/labs/memory_bound/loop_interchange_1/solution.cpp
++++ b/labs/memory_bound/loop_interchange_1/solution.cpp
+@@ -22,14 +22,18 @@ void identity(Matrix &result) {
+   }
+ }
+ 
+-// Multiply two square matrices
++// Multiply two square matrices (i-k-j interchange for contiguous AVX-512 vectorization)
+ void multiply(Matrix &result, const Matrix &a, const Matrix &b) {
+   zero(result);
+ 
+   for (int i = 0; i < N; i++) {
+-    for (int j = 0; j < N; j++) {
+-      for (int k = 0; k < N; k++) {
+-        result[i][j] += a[i][k] * b[k][j];
++    float *__restrict res_row = result[i].data();
++    const float *__restrict a_row = a[i].data();
++    for (int k = 0; k < N; k++) {
++      const float aik = a_row[k];
++      const float *__restrict b_row = b[k].data();
++      for (int j = 0; j < N; j++) {
++        res_row[j] += aik * b_row[j];
+       }
+     }
+   }

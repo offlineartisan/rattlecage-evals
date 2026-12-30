@@ -1,0 +1,57 @@
+{
+  "context": {
+    "date": "2026-12-26T18:54:11-08:00",
+    "host_name": "omarchy",
+    "executable": "./build/lab",
+    "num_cpus": 24,
+    "mhz_per_cpu": 4806,
+    "cpu_scaling_enabled": false,
+    "aslr_enabled": false,
+    "caches": [
+      {
+        "type": "Data",
+        "level": 1,
+        "size": 32768,
+        "num_sharing": 2
+      },
+      {
+        "type": "Instruction",
+        "level": 1,
+        "size": 32768,
+        "num_sharing": 2
+      },
+      {
+        "type": "Unified",
+        "level": 2,
+        "size": 1048576,
+        "num_sharing": 2
+      },
+      {
+        "type": "Unified",
+        "level": 3,
+        "size": 100663296,
+        "num_sharing": 12
+      }
+    ],
+    "load_avg": [5.32959,6.28906,7.50293],
+    "library_version": "v1.10.0",
+    "library_build_type": "release",
+    "json_schema_version": 1
+  },
+  "benchmarks": [
+    {
+      "name": "bench1",
+      "family_index": 0,
+      "per_family_instance_index": 0,
+      "run_name": "bench1",
+      "run_type": "iteration",
+      "repetitions": 1,
+      "repetition_index": 0,
+      "threads": 1,
+      "iterations": 2428,
+      "real_time": 2.8178898064412721e+02,
+      "cpu_time": 2.8070956342668870e+02,
+      "time_unit": "us"
+    }
+  ]
+}

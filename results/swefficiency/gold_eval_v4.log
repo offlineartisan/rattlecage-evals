@@ -1,0 +1,43 @@
+2026-12-26 19:25:26,956 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-26 19:25:26,957 - huggingface_hub.utils._http - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-26 19:25:26,967 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/datasets/swefficiency/swefficiency/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/README.md "HTTP/1.1 200 OK"
+2026-12-26 19:25:27,041 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/swefficiency.py "HTTP/1.1 404 Not Found"
+2026-12-26 19:25:27,261 - httpx - INFO - HTTP Request: HEAD https://s3.amazonaws.com/datasets.huggingface.co/datasets/datasets/swefficiency/swefficiency/swefficiency/swefficiency.py "HTTP/1.1 404 Not Found"
+2026-12-26 19:25:27,342 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/datasets/swefficiency/swefficiency/revision/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27 "HTTP/1.1 200 OK"
+2026-12-26 19:25:27,417 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/.huggingface.yaml "HTTP/1.1 404 Not Found"
+2026-12-26 19:25:27,580 - httpx - INFO - HTTP Request: GET https://datasets-server.huggingface.co/info?dataset=swefficiency/swefficiency "HTTP/1.1 200 OK"
+2026-12-26 19:25:27,673 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/datasets/swefficiency/swefficiency/tree/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/data?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-26 19:25:27,754 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/datasets/swefficiency/swefficiency/tree/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27?recursive=false&expand=false "HTTP/1.1 200 OK"
+2026-12-26 19:25:27,835 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/dataset_infos.json "HTTP/1.1 404 Not Found"
+Found 2 instances matching regex pattern '^(numpy__numpy-18203|scipy__scipy-10064)$'
+Starting evaluation with 1 workers...
+Using gold predictions (no prediction path provided)
+Running on 2 filtered instances
+Run ID: rattlecage_sweff_v4
+Using gold predictions - ignoring predictions_path
+2026-12-26 19:25:47,630 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-12-26 19:25:47,639 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/datasets/swefficiency/swefficiency/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/README.md "HTTP/1.1 200 OK"
+2026-12-26 19:25:47,719 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/swefficiency.py "HTTP/1.1 404 Not Found"
+2026-12-26 19:25:47,943 - httpx - INFO - HTTP Request: HEAD https://s3.amazonaws.com/datasets.huggingface.co/datasets/datasets/swefficiency/swefficiency/swefficiency/swefficiency.py "HTTP/1.1 404 Not Found"
+2026-12-26 19:25:48,023 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/.huggingface.yaml "HTTP/1.1 404 Not Found"
+2026-12-26 19:25:48,112 - httpx - INFO - HTTP Request: GET https://datasets-server.huggingface.co/info?dataset=swefficiency/swefficiency "HTTP/1.1 200 OK"
+2026-12-26 19:25:48,190 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/dataset_infos.json "HTTP/1.1 404 Not Found"
+2026-12-26 19:26:08,631 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-12-26 19:26:08,639 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/datasets/swefficiency/swefficiency/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/README.md "HTTP/1.1 200 OK"
+2026-12-26 19:26:08,714 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/swefficiency.py "HTTP/1.1 404 Not Found"
+2026-12-26 19:26:08,934 - httpx - INFO - HTTP Request: HEAD https://s3.amazonaws.com/datasets.huggingface.co/datasets/datasets/swefficiency/swefficiency/swefficiency/swefficiency.py "HTTP/1.1 404 Not Found"
+2026-12-26 19:26:09,015 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/.huggingface.yaml "HTTP/1.1 404 Not Found"
+2026-12-26 19:26:09,106 - httpx - INFO - HTTP Request: GET https://datasets-server.huggingface.co/info?dataset=swefficiency/swefficiency "HTTP/1.1 200 OK"
+2026-12-26 19:26:09,181 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/dataset_infos.json "HTTP/1.1 404 Not Found"
+Original dataset size: 2
+Filtered dataset size: 2
+Filtered dataset to 2 instances with predictions.
+Running 2 unevaluated instances...
+Running 2 instances...
+  0%|          | 0/2 [00:00<?, ?it/s] 50%|█████     | 1/2 [06:47<06:47, 407.52s/it]100%|██████████| 2/2 [08:31<00:00, 255.95s/it]100%|██████████| 2/2 [08:31<00:00, 255.95s/it]
+All instances run.
+Results saved to logs/run_evaluation/rattlecage_sweff_v4/gold/validation_report_rattlecage_sweff_v4.json
+Cleaning cached images...
+Removed 0 images.
+Evaluation completed successfully!

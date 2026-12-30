@@ -1,0 +1,101 @@
+2026-12-26 19:12:33,372 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-26 19:12:33,372 - huggingface_hub.utils._http - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-26 19:12:33,381 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/datasets/swefficiency/swefficiency/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/README.md "HTTP/1.1 200 OK"
+2026-12-26 19:12:33,459 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/swefficiency.py "HTTP/1.1 404 Not Found"
+2026-12-26 19:12:33,686 - httpx - INFO - HTTP Request: HEAD https://s3.amazonaws.com/datasets.huggingface.co/datasets/datasets/swefficiency/swefficiency/swefficiency/swefficiency.py "HTTP/1.1 404 Not Found"
+2026-12-26 19:12:33,771 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/datasets/swefficiency/swefficiency/revision/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27 "HTTP/1.1 200 OK"
+2026-12-26 19:12:33,856 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/.huggingface.yaml "HTTP/1.1 404 Not Found"
+2026-12-26 19:12:34,004 - httpx - INFO - HTTP Request: GET https://datasets-server.huggingface.co/info?dataset=swefficiency/swefficiency "HTTP/1.1 200 OK"
+2026-12-26 19:12:34,096 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/datasets/swefficiency/swefficiency/tree/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/data?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-26 19:12:34,171 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/datasets/swefficiency/swefficiency/tree/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27?recursive=false&expand=false "HTTP/1.1 200 OK"
+2026-12-26 19:12:34,252 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/dataset_infos.json "HTTP/1.1 404 Not Found"
+Found 2 instances matching regex pattern '^(numpy__numpy-18203|scipy__scipy-10064)$'
+Starting evaluation with 2 workers...
+Using gold predictions (no prediction path provided)
+Running on 2 filtered instances
+Run ID: rattlecage_sweff_v1
+Using gold predictions - ignoring predictions_path
+2026-12-26 19:12:54,630 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-12-26 19:12:54,638 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/datasets/swefficiency/swefficiency/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/README.md "HTTP/1.1 200 OK"
+2026-12-26 19:12:54,715 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/swefficiency.py "HTTP/1.1 404 Not Found"
+2026-12-26 19:12:54,936 - httpx - INFO - HTTP Request: HEAD https://s3.amazonaws.com/datasets.huggingface.co/datasets/datasets/swefficiency/swefficiency/swefficiency/swefficiency.py "HTTP/1.1 404 Not Found"
+2026-12-26 19:12:55,013 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/.huggingface.yaml "HTTP/1.1 404 Not Found"
+2026-12-26 19:12:55,110 - httpx - INFO - HTTP Request: GET https://datasets-server.huggingface.co/info?dataset=swefficiency/swefficiency "HTTP/1.1 200 OK"
+2026-12-26 19:12:55,189 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/dataset_infos.json "HTTP/1.1 404 Not Found"
+2026-12-26 19:13:16,183 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-12-26 19:13:16,191 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/datasets/swefficiency/swefficiency/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/README.md "HTTP/1.1 200 OK"
+2026-12-26 19:13:16,267 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/swefficiency.py "HTTP/1.1 404 Not Found"
+2026-12-26 19:13:16,832 - httpx - INFO - HTTP Request: HEAD https://s3.amazonaws.com/datasets.huggingface.co/datasets/datasets/swefficiency/swefficiency/swefficiency/swefficiency.py "HTTP/1.1 404 Not Found"
+2026-12-26 19:13:16,916 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/.huggingface.yaml "HTTP/1.1 404 Not Found"
+2026-12-26 19:13:17,018 - httpx - INFO - HTTP Request: GET https://datasets-server.huggingface.co/info?dataset=swefficiency/swefficiency "HTTP/1.1 200 OK"
+2026-12-26 19:13:17,092 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/datasets/swefficiency/swefficiency/resolve/7fbfe6c2f1f409afb17acc4c3f737991ec6e1c27/dataset_infos.json "HTTP/1.1 404 Not Found"
+Original dataset size: 2
+Filtered dataset size: 2
+Filtered dataset to 2 instances with predictions.
+Running 2 unevaluated instances...
+Running 2 instances...
+  0%|          | 0/2 [00:00<?, ?it/s]Error in evaluating model for scipy__scipy-10064: 500 Server Error for http+docker://localhost/v1.44/containers/bd77fa4323bd78682471f5c4445dd06c00bba4462c0797f905b06a61e72810c9/start: Internal Server Error ("crun: cannot disable OOM killer with cgroupv2: OCI runtime error")
+Traceback (most recent call last):
+  File "/home/offlineartisan/code/rattlecage-evals/1-direct-perf/swefficiency/.venv/lib/python3.12/site-packages/docker/api/client.py", line 275, in _raise_for_status
+    response.raise_for_status()
+  File "/home/offlineartisan/code/rattlecage-evals/1-direct-perf/swefficiency/.venv/lib/python3.12/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: http+docker://localhost/v1.44/containers/bd77fa4323bd78682471f5c4445dd06c00bba4462c0797f905b06a61e72810c9/start
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/offlineartisan/code/rattlecage-evals/1-direct-perf/swefficiency/swefficiency/harness/run_validation.py", line 329, in run_instance
+    container.start()
+  File "/home/offlineartisan/code/rattlecage-evals/1-direct-perf/swefficiency/.venv/lib/python3.12/site-packages/docker/models/containers.py", line 420, in start
+    return self.client.api.start(self.id, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/offlineartisan/code/rattlecage-evals/1-direct-perf/swefficiency/.venv/lib/python3.12/site-packages/docker/utils/decorators.py", line 19, in wrapped
+    return f(self, resource_id, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/offlineartisan/code/rattlecage-evals/1-direct-perf/swefficiency/.venv/lib/python3.12/site-packages/docker/api/container.py", line 1136, in start
+    self._raise_for_status(res)
+  File "/home/offlineartisan/code/rattlecage-evals/1-direct-perf/swefficiency/.venv/lib/python3.12/site-packages/docker/api/client.py", line 277, in _raise_for_status
+    raise create_api_error_from_http_exception(e) from e
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/offlineartisan/code/rattlecage-evals/1-direct-perf/swefficiency/.venv/lib/python3.12/site-packages/docker/errors.py", line 39, in create_api_error_from_http_exception
+    raise cls(e, response=response, explanation=explanation) from e
+docker.errors.APIError: 500 Server Error for http+docker://localhost/v1.44/containers/bd77fa4323bd78682471f5c4445dd06c00bba4462c0797f905b06a61e72810c9/start: Internal Server Error ("crun: cannot disable OOM killer with cgroupv2: OCI runtime error")
+
+Check (logs/run_evaluation/rattlecage_sweff_v1/gold/scipy__scipy-10064/run_instance.log) for more information.
+Error in evaluating model for numpy__numpy-18203: 500 Server Error for http+docker://localhost/v1.44/containers/019c1fa294ad6174b784c7ecabf09c51aeda9a6a6572c977ee6a299dbf5c3991/start: Internal Server Error ("crun: cannot disable OOM killer with cgroupv2: OCI runtime error")
+Traceback (most recent call last):
+  File "/home/offlineartisan/code/rattlecage-evals/1-direct-perf/swefficiency/.venv/lib/python3.12/site-packages/docker/api/client.py", line 275, in _raise_for_status
+    response.raise_for_status()
+  File "/home/offlineartisan/code/rattlecage-evals/1-direct-perf/swefficiency/.venv/lib/python3.12/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: http+docker://localhost/v1.44/containers/019c1fa294ad6174b784c7ecabf09c51aeda9a6a6572c977ee6a299dbf5c3991/start
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/offlineartisan/code/rattlecage-evals/1-direct-perf/swefficiency/swefficiency/harness/run_validation.py", line 329, in run_instance
+    container.start()
+  File "/home/offlineartisan/code/rattlecage-evals/1-direct-perf/swefficiency/.venv/lib/python3.12/site-packages/docker/models/containers.py", line 420, in start
+    return self.client.api.start(self.id, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/offlineartisan/code/rattlecage-evals/1-direct-perf/swefficiency/.venv/lib/python3.12/site-packages/docker/utils/decorators.py", line 19, in wrapped
+    return f(self, resource_id, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/offlineartisan/code/rattlecage-evals/1-direct-perf/swefficiency/.venv/lib/python3.12/site-packages/docker/api/container.py", line 1136, in start
+    self._raise_for_status(res)
+  File "/home/offlineartisan/code/rattlecage-evals/1-direct-perf/swefficiency/.venv/lib/python3.12/site-packages/docker/api/client.py", line 277, in _raise_for_status
+    raise create_api_error_from_http_exception(e) from e
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/offlineartisan/code/rattlecage-evals/1-direct-perf/swefficiency/.venv/lib/python3.12/site-packages/docker/errors.py", line 39, in create_api_error_from_http_exception
+    raise cls(e, response=response, explanation=explanation) from e
+docker.errors.APIError: 500 Server Error for http+docker://localhost/v1.44/containers/019c1fa294ad6174b784c7ecabf09c51aeda9a6a6572c977ee6a299dbf5c3991/start: Internal Server Error ("crun: cannot disable OOM killer with cgroupv2: OCI runtime error")
+
+Check (logs/run_evaluation/rattlecage_sweff_v1/gold/numpy__numpy-18203/run_instance.log) for more information.
+ 50%|█████     | 1/2 [00:03<00:03,  3.11s/it]100%|██████████| 2/2 [00:03<00:00,  1.63s/it]100%|██████████| 2/2 [00:03<00:00,  1.63s/it]
+All instances run.
+Results saved to logs/run_evaluation/rattlecage_sweff_v1/gold/validation_report_rattlecage_sweff_v1.json
+Cleaning cached images...
+Removed 0 images.
+Evaluation completed successfully!

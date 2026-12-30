@@ -1,0 +1,90 @@
+================================
+../datasets/logs/run_evaluation/rattlecage_sweperf_v2/Rattlecage
+[total]
+There are 140 data, 139 without prediction and 1 with prediction. 
+There are 0.0 (0/140) failed patch, 0.007142857142857143 (1/140) success patch
+There are 0.0 (0/140) failed run, 0.007142857142857143 (1/140) success run
+Model efficiency improved: 0.00553571428571429
+Human efficiency improved: 0.00523571428571429
+Human total efficiency improved: 0.10851925576585122
+================================
+../datasets/logs/run_evaluation/rattlecage_sweperf_v2/Rattlecage
+[astropy/astropy]
+There are 12 data, 12 without prediction and 0 with prediction. 
+There are 0.0 (0/12) failed patch, 0.0 (0/12) success patch
+There are 0.0 (0/12) failed run, 0.0 (0/12) success run
+Model efficiency improved: 0.0
+Human efficiency improved: 0.0
+Human total efficiency improved: 0.050958333333333376
+================================
+../datasets/logs/run_evaluation/rattlecage_sweperf_v2/Rattlecage
+[matplotlib/matplotlib]
+There are 3 data, 3 without prediction and 0 with prediction. 
+There are 0.0 (0/3) failed patch, 0.0 (0/3) success patch
+There are 0.0 (0/3) failed run, 0.0 (0/3) success run
+Model efficiency improved: 0.0
+Human efficiency improved: 0.0
+Human total efficiency improved: 0.02169871794871796
+================================
+../datasets/logs/run_evaluation/rattlecage_sweperf_v2/Rattlecage
+[mwaskom/seaborn]
+There are 6 data, 6 without prediction and 0 with prediction. 
+There are 0.0 (0/6) failed patch, 0.0 (0/6) success patch
+There are 0.0 (0/6) failed run, 0.0 (0/6) success run
+Model efficiency improved: 0.0
+Human efficiency improved: 0.0
+Human total efficiency improved: 0.1580000000000001
+================================
+../datasets/logs/run_evaluation/rattlecage_sweperf_v2/Rattlecage
+[psf/requests]
+There are 2 data, 2 without prediction and 0 with prediction. 
+There are 0.0 (0/2) failed patch, 0.0 (0/2) success patch
+There are 0.0 (0/2) failed run, 0.0 (0/2) success run
+Model efficiency improved: 0.0
+Human efficiency improved: 0.0
+Human total efficiency improved: 0.023500000000000017
+================================
+../datasets/logs/run_evaluation/rattlecage_sweperf_v2/Rattlecage
+[pydata/xarray]
+There are 54 data, 54 without prediction and 0 with prediction. 
+There are 0.0 (0/54) failed patch, 0.0 (0/54) success patch
+There are 0.0 (0/54) failed run, 0.0 (0/54) success run
+Model efficiency improved: 0.0
+Human efficiency improved: 0.0
+Human total efficiency improved: 0.07388186869341233
+================================
+../datasets/logs/run_evaluation/rattlecage_sweperf_v2/Rattlecage
+[pylint-dev/pylint]
+There are 3 data, 3 without prediction and 0 with prediction. 
+There are 0.0 (0/3) failed patch, 0.0 (0/3) success patch
+There are 0.0 (0/3) failed run, 0.0 (0/3) success run
+Model efficiency improved: 0.0
+Human efficiency improved: 0.0
+Human total efficiency improved: 0.399130630630631
+================================
+../datasets/logs/run_evaluation/rattlecage_sweperf_v2/Rattlecage
+[scikit-learn/scikit-learn]
+There are 32 data, 32 without prediction and 0 with prediction. 
+There are 0.0 (0/32) failed patch, 0.0 (0/32) success patch
+There are 0.0 (0/32) failed run, 0.0 (0/32) success run
+Model efficiency improved: 0.0
+Human efficiency improved: 0.0
+Human total efficiency improved: 0.03245069617882121
+================================
+../datasets/logs/run_evaluation/rattlecage_sweperf_v2/Rattlecage
+[sphinx-doc/sphinx]
+There are 8 data, 8 without prediction and 0 with prediction. 
+There are 0.0 (0/8) failed patch, 0.0 (0/8) success patch
+There are 0.0 (0/8) failed run, 0.0 (0/8) success run
+Model efficiency improved: 0.0
+Human efficiency improved: 0.0
+Human total efficiency improved: 0.11748075396825403
+================================
+../datasets/logs/run_evaluation/rattlecage_sweperf_v2/Rattlecage
+[sympy/sympy]
+There are 20 data, 19 without prediction and 1 with prediction. 
+There are 0.0 (0/20) failed patch, 0.05 (1/20) success patch
+There are 0.0 (0/20) failed run, 0.05 (1/20) success run
+Model efficiency improved: 0.03875000000000003
+Human efficiency improved: 0.03665000000000003
+Human total efficiency improved: 0.3177909271284273

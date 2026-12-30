@@ -1,0 +1,7 @@
+There are 140 samples in dataset.
+Running 1 unevaluated instances...
+Running 1 instances...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [01:21<00:00, 81.19s/it]100%|██████████| 1/1 [01:21<00:00, 81.19s/it]
+All instances run.
+Cleaning cached images...
+Removed 0 images.

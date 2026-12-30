@@ -1,0 +1,11 @@
+model,total,with_prediction,with_run,success,model_improved,human_improved,human_total_improved,apply,correctness,performance,human_performance,human_total_performance,repo
+../datasets/logs/run_evaluation/rattlecage_sweperf_v2/Rattlecage,140,1,1,1,0.7750000000000006,0.7330000000000005,15.192695807219172,0.007142857142857143,0.007142857142857143,0.00553571428571429,0.00523571428571429,0.10851925576585122,total
+../datasets/logs/run_evaluation/rattlecage_sweperf_v2/Rattlecage,12,0,0,0,0.0,0.0,0.6115000000000005,0.0,0.0,0.0,0.0,0.050958333333333376,astropy/astropy
+../datasets/logs/run_evaluation/rattlecage_sweperf_v2/Rattlecage,3,0,0,0,0.0,0.0,0.06509615384615389,0.0,0.0,0.0,0.0,0.02169871794871796,matplotlib/matplotlib
+../datasets/logs/run_evaluation/rattlecage_sweperf_v2/Rattlecage,6,0,0,0,0.0,0.0,0.9480000000000007,0.0,0.0,0.0,0.0,0.1580000000000001,mwaskom/seaborn
+../datasets/logs/run_evaluation/rattlecage_sweperf_v2/Rattlecage,2,0,0,0,0.0,0.0,0.047000000000000035,0.0,0.0,0.0,0.0,0.023500000000000017,psf/requests
+../datasets/logs/run_evaluation/rattlecage_sweperf_v2/Rattlecage,54,0,0,0,0.0,0.0,3.989620909444266,0.0,0.0,0.0,0.0,0.07388186869341233,pydata/xarray
+../datasets/logs/run_evaluation/rattlecage_sweperf_v2/Rattlecage,3,0,0,0,0.0,0.0,1.1973918918918929,0.0,0.0,0.0,0.0,0.399130630630631,pylint-dev/pylint
+../datasets/logs/run_evaluation/rattlecage_sweperf_v2/Rattlecage,32,0,0,0,0.0,0.0,1.0384222777222787,0.0,0.0,0.0,0.0,0.03245069617882121,scikit-learn/scikit-learn
+../datasets/logs/run_evaluation/rattlecage_sweperf_v2/Rattlecage,8,0,0,0,0.0,0.0,0.9398460317460322,0.0,0.0,0.0,0.0,0.11748075396825403,sphinx-doc/sphinx
+../datasets/logs/run_evaluation/rattlecage_sweperf_v2/Rattlecage,20,1,1,1,0.7750000000000006,0.7330000000000005,6.355818542568547,0.05,0.05,0.03875000000000003,0.03665000000000003,0.3177909271284273,sympy/sympy
